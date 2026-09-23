@@ -1,0 +1,280 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+
+export type Language = "ar" | "en";
+
+const STORAGE_KEY = "shiftly.language";
+
+type Dict = Record<string, string>;
+
+const en: Dict = {
+  "app.name": "Shiftly",
+  "app.tagline": "Snap your work schedule. Never miss a punch again.",
+
+  "common.loading": "Loading…",
+  "common.retry": "Try again",
+  "common.save": "Save changes",
+  "common.saving": "Saving…",
+  "common.cancel": "Cancel",
+  "common.continue": "Continue",
+  "common.comingSoon": "Coming soon",
+  "common.error": "Something went wrong",
+  "common.errorBody": "We couldn't load this right now. Please try again.",
+  "common.required": "This field is required",
+  "common.language": "Language",
+  "common.arabic": "العربية",
+  "common.english": "English",
+
+  "landing.getStarted": "Get started",
+  "landing.haveAccount": "I already have an account",
+  "landing.f1": "Upload a photo of the schedule",
+  "landing.f2": "Confirm your own shifts",
+  "landing.f3": "Get punch-in reminders",
+
+  "auth.login": "Log in",
+  "auth.signup": "Sign up",
+  "auth.welcomeBack": "Welcome back",
+  "auth.welcomeBackBody": "Log in to see your upcoming shifts.",
+  "auth.createAccount": "Create your account",
+  "auth.createAccountBody": "It takes less than a minute.",
+  "auth.fullName": "Full name",
+  "auth.email": "Email",
+  "auth.password": "Password",
+  "auth.confirmPassword": "Confirm password",
+  "auth.forgot": "Forgot your password?",
+  "auth.noAccount": "New here? Create an account",
+  "auth.hasAccount": "Already registered? Log in",
+  "auth.passwordShort": "Password must be at least 8 characters",
+  "auth.passwordMismatch": "Passwords do not match",
+  "auth.emailInvalid": "Enter a valid email address",
+  "auth.logout": "Log out",
+  "auth.loggedOut": "You are logged out",
+
+  "forgot.title": "Reset your password",
+  "forgot.body": "Enter your email and we'll send you a reset link.",
+  "forgot.send": "Send reset link",
+  "forgot.sent": "Check your inbox for the reset link.",
+  "forgot.back": "Back to log in",
+
+  "reset.title": "Choose a new password",
+  "reset.body": "Enter a new password for your account.",
+  "reset.newPassword": "New password",
+  "reset.submit": "Update password",
+  "reset.done": "Password updated. You can use it now.",
+  "reset.invalid": "This reset link is invalid or has expired.",
+
+  "verify.title": "Confirm your email",
+  "verify.body": "We sent a confirmation link to {email}. Open it to activate your account.",
+  "verify.resend": "Resend the email",
+  "verify.resent": "Confirmation email sent again.",
+  "verify.check": "I've confirmed — continue",
+  "verify.notYet": "Not confirmed yet. Please open the link in your email.",
+
+  "onboarding.title": "Let's set up your profile",
+  "onboarding.body": "We use this to show times correctly and talk to you in your language.",
+  "onboarding.timezone": "Time zone",
+  "onboarding.detected": "Detected automatically",
+  "onboarding.finish": "Finish setup",
+  "onboarding.saved": "Profile saved",
+
+  "nav.home": "Home",
+  "nav.schedule": "My Schedule",
+  "nav.upload": "Upload",
+  "nav.settings": "Settings",
+
+  "greeting.morning": "Good morning",
+  "greeting.afternoon": "Good afternoon",
+  "greeting.evening": "Good evening",
+  "greeting.night": "Good night",
+  "home.today": "Here's your day at a glance.",
+  "home.nextShift": "Next shift",
+  "home.emptyTitle": "No schedule uploaded yet",
+  "home.emptyBody": "Upload a photo of your work schedule and we'll pick out your shifts.",
+  "home.uploadCta": "Upload schedule",
+  "home.quickActions": "Quick actions",
+  "home.addManual": "Add shift manually",
+  "home.remindersTitle": "Punch reminders",
+  "home.remindersBody": "Reminders switch on once your first shifts are confirmed.",
+
+  "schedule.title": "My Schedule",
+  "schedule.body": "Your confirmed shifts will appear here in a calendar and list view.",
+  "upload.title": "Upload Schedule",
+  "upload.body": "Soon you'll be able to snap a photo of the schedule and let AI read it for you.",
+
+  "settings.title": "Settings",
+  "settings.profile": "Profile",
+  "settings.preferences": "Preferences",
+  "settings.more": "More",
+  "settings.notifications": "Notification settings",
+  "settings.notificationsBody": "Choose how early you get reminded.",
+  "settings.templates": "Shift templates",
+  "settings.templatesBody": "Define your shift codes and times.",
+  "settings.subscription": "Subscription",
+  "settings.subscriptionBody": "Plans and billing.",
+  "settings.saved": "Profile updated",
+  "settings.account": "Account",
+};
+
+const ar: Dict = {
+  "app.name": "شفتلي",
+  "app.tagline": "صوّر جدول عملك، ولا تفوت تسجيل حضور مرة أخرى.",
+
+  "common.loading": "جارٍ التحميل…",
+  "common.retry": "إعادة المحاولة",
+  "common.save": "حفظ التغييرات",
+  "common.saving": "جارٍ الحفظ…",
+  "common.cancel": "إلغاء",
+  "common.continue": "متابعة",
+  "common.comingSoon": "قريبًا",
+  "common.error": "حدث خطأ ما",
+  "common.errorBody": "لم نتمكن من تحميل هذه الصفحة الآن. حاول مرة أخرى.",
+  "common.required": "هذا الحقل مطلوب",
+  "common.language": "اللغة",
+  "common.arabic": "العربية",
+  "common.english": "English",
+
+  "landing.getStarted": "ابدأ الآن",
+  "landing.haveAccount": "لدي حساب بالفعل",
+  "landing.f1": "ارفع صورة الجدول",
+  "landing.f2": "أكّد شفتاتك الخاصة",
+  "landing.f3": "استلم تنبيهات الحضور",
+
+  "auth.login": "تسجيل الدخول",
+  "auth.signup": "إنشاء حساب",
+  "auth.welcomeBack": "مرحبًا بعودتك",
+  "auth.welcomeBackBody": "سجّل الدخول لرؤية شفتاتك القادمة.",
+  "auth.createAccount": "أنشئ حسابك",
+  "auth.createAccountBody": "لن يستغرق الأمر دقيقة.",
+  "auth.fullName": "الاسم الكامل",
+  "auth.email": "البريد الإلكتروني",
+  "auth.password": "كلمة المرور",
+  "auth.confirmPassword": "تأكيد كلمة المرور",
+  "auth.forgot": "نسيت كلمة المرور؟",
+  "auth.noAccount": "جديد هنا؟ أنشئ حسابًا",
+  "auth.hasAccount": "مسجّل مسبقًا؟ سجّل الدخول",
+  "auth.passwordShort": "كلمة المرور يجب أن تكون ٨ أحرف على الأقل",
+  "auth.passwordMismatch": "كلمتا المرور غير متطابقتين",
+  "auth.emailInvalid": "أدخل بريدًا إلكترونيًا صحيحًا",
+  "auth.logout": "تسجيل الخروج",
+  "auth.loggedOut": "تم تسجيل خروجك",
+
+  "forgot.title": "استعادة كلمة المرور",
+  "forgot.body": "أدخل بريدك الإلكتروني وسنرسل لك رابط الاستعادة.",
+  "forgot.send": "إرسال الرابط",
+  "forgot.sent": "تحقق من بريدك الإلكتروني للحصول على الرابط.",
+  "forgot.back": "العودة لتسجيل الدخول",
+
+  "reset.title": "اختر كلمة مرور جديدة",
+  "reset.body": "أدخل كلمة مرور جديدة لحسابك.",
+  "reset.newPassword": "كلمة المرور الجديدة",
+  "reset.submit": "تحديث كلمة المرور",
+  "reset.done": "تم تحديث كلمة المرور. يمكنك استخدامها الآن.",
+  "reset.invalid": "رابط الاستعادة غير صالح أو منتهي الصلاحية.",
+
+  "verify.title": "أكّد بريدك الإلكتروني",
+  "verify.body": "أرسلنا رابط التأكيد إلى {email}. افتحه لتنشيط حسابك.",
+  "verify.resend": "إعادة إرسال الرسالة",
+  "verify.resent": "تم إرسال رسالة التأكيد مرة أخرى.",
+  "verify.check": "أكّدت بريدي — متابعة",
+  "verify.notYet": "لم يتم التأكيد بعد. يرجى فتح الرابط في بريدك.",
+
+  "onboarding.title": "لنجهّز ملفك الشخصي",
+  "onboarding.body": "نستخدم هذه المعلومات لعرض الأوقات بدقة ومخاطبتك بلغتك.",
+  "onboarding.timezone": "المنطقة الزمنية",
+  "onboarding.detected": "تم تحديدها تلقائيًا",
+  "onboarding.finish": "إتمام الإعداد",
+  "onboarding.saved": "تم حفظ الملف الشخصي",
+
+  "nav.home": "الرئيسية",
+  "nav.schedule": "جدولي",
+  "nav.upload": "رفع",
+  "nav.settings": "الإعدادات",
+
+  "greeting.morning": "صباح الخير",
+  "greeting.afternoon": "مساء الخير",
+  "greeting.evening": "مساء الخير",
+  "greeting.night": "طابت ليلتك",
+  "home.today": "هذه نظرة سريعة على يومك.",
+  "home.nextShift": "الشفت القادم",
+  "home.emptyTitle": "لم ترفع أي جدول بعد",
+  "home.emptyBody": "ارفع صورة جدول عملك وسنستخرج شفتاتك تلقائيًا.",
+  "home.uploadCta": "ارفع الجدول",
+  "home.quickActions": "إجراءات سريعة",
+  "home.addManual": "إضافة شفت يدويًا",
+  "home.remindersTitle": "تنبيهات الحضور",
+  "home.remindersBody": "تُفعّل التنبيهات بعد تأكيد أول شفتاتك.",
+
+  "schedule.title": "جدولي",
+  "schedule.body": "ستظهر شفتاتك المؤكدة هنا في عرض تقويم وقائمة.",
+  "upload.title": "رفع الجدول",
+  "upload.body": "قريبًا ستتمكن من تصوير الجدول وترك الذكاء الاصطناعي يقرأه لك.",
+
+  "settings.title": "الإعدادات",
+  "settings.profile": "الملف الشخصي",
+  "settings.preferences": "التفضيلات",
+  "settings.more": "المزيد",
+  "settings.notifications": "إعدادات التنبيهات",
+  "settings.notificationsBody": "حدّد وقت التنبيه قبل الشفت.",
+  "settings.templates": "قوالب الشفتات",
+  "settings.templatesBody": "حدّد رموز شفتاتك وأوقاتها.",
+  "settings.subscription": "الاشتراك",
+  "settings.subscriptionBody": "الخطط والفواتير.",
+  "settings.saved": "تم تحديث الملف الشخصي",
+  "settings.account": "الحساب",
+};
+
+const dicts: Record<Language, Dict> = { ar, en };
+
+type I18nValue = {
+  language: Language;
+  dir: "rtl" | "ltr";
+  setLanguage: (lang: Language) => void;
+  t: (key: string, vars?: Record<string, string>) => string;
+};
+
+const I18nContext = createContext<I18nValue | null>(null);
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguageState] = useState<Language>("ar");
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "ar" || stored === "en") setLanguageState(stored);
+  }, []);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* storage unavailable */
+    }
+  }, []);
+
+  const dir: "rtl" | "ltr" = language === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.documentElement.dir = dir;
+  }, [language, dir]);
+
+  const t = useCallback(
+    (key: string, vars?: Record<string, string>) => {
+      let value = dicts[language][key] ?? dicts.en[key] ?? key;
+      if (vars) {
+        for (const [k, v] of Object.entries(vars)) value = value.replace(`{${k}}`, v);
+      }
+      return value;
+    },
+    [language],
+  );
+
+  const memo = useMemo(() => ({ language, dir, setLanguage, t }), [language, dir, setLanguage, t]);
+
+  return <I18nContext.Provider value={memo}>{children}</I18nContext.Provider>;
+}
+
+export function useI18n(): I18nValue {
+  const ctx = useContext(I18nContext);
+  if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
+  return ctx;
+}
