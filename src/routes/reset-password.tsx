@@ -21,7 +21,7 @@ export const Route = createFileRoute("/reset-password")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: ResetPassword;
+  component: ResetPassword,
 });
 
 function ResetPassword() {
