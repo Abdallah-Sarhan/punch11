@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/settings")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: SettingsPage;
+  component: SettingsPage,
 });
 
 function SettingsPage() {

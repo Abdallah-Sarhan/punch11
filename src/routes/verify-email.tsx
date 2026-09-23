@@ -23,7 +23,7 @@ export const Route = createFileRoute("/verify-email")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>): { email?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { email: string | undefined } => ({
     email: typeof search['email'] === "string" ? search['email'] : undefined,
   }),
   component: VerifyEmail,
