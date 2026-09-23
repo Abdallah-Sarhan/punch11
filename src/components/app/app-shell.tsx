@@ -44,10 +44,10 @@ export function AppShell({
   children,
   hero,
 }: {
-  title?: string;
-  subtitle?: string;
+  title?: string | undefined;
+  subtitle?: string | undefined;
   children: ReactNode;
-  hero?: ReactNode;
+  hero?: ReactNode | undefined;
 }) {
   return (
     <div className="min-h-screen bg-background pb-28">

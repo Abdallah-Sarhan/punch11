@@ -28,9 +28,10 @@ export const Route = createFileRoute("/auth")({
       },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>): { mode: Mode | undefined } => ({
-    mode: search['mode'] === "signup" ? "signup" : search['mode'] === "login" ? "login" : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { mode?: Mode } => {
+    const mode = search['mode'];
+    return mode === "signup" || mode === "login" ? { mode } : {};
+  },
   component: AuthPage,
 });
 
