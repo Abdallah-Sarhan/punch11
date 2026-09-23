@@ -66,7 +66,7 @@ function ResetPassword() {
       title={t("reset.title")}
       body={t("reset.body")}
       footer={
-        <Link to="/auth" className="font-semibold text-primary hover:underline">
+        <Link to="/auth" search={{}} className="font-semibold text-primary hover:underline">
           {t("forgot.back")}
         </Link>
       }

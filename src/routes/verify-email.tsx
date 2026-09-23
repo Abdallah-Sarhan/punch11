@@ -102,7 +102,7 @@ function VerifyEmail() {
             {t("verify.resend")}
           </Button>
           <Button asChild variant="ghost" size="lg" className="h-11 w-full">
-            <Link to="/auth">{t("forgot.back")}</Link>
+            <Link to="/auth" search={{}}>{t("forgot.back")}</Link>
           </Button>
         </div>
       </div>

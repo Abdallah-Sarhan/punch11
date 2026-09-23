@@ -17,7 +17,7 @@ export const Route = createFileRoute("/_authenticated")({
     const { data, error } = await supabase.auth.getUser();
     if (error || !data.user) throw redirect({ to: "/auth", search: { mode: "login" } });
     if (!data.user.email_confirmed_at) {
-      throw redirect({ to: "/verify-email", search: { email: data.user.email } });
+      throw redirect({ to: "/verify-email", search: data.user.email ? { email: data.user.email } : {} });
     }
     return { user: data.user };
   },

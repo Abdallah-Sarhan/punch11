@@ -55,7 +55,7 @@ function ForgotPassword() {
       title={t("forgot.title")}
       body={t("forgot.body")}
       footer={
-        <Link to="/auth" className="font-semibold text-primary hover:underline">
+        <Link to="/auth" search={{}} className="font-semibold text-primary hover:underline">
           {t("forgot.back")}
         </Link>
       }

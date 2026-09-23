@@ -52,7 +52,7 @@ function AuthPage() {
   useEffect(() => {
     if (!user) return;
     if (user.email_confirmed_at) navigate({ to: "/dashboard", replace: true });
-    else navigate({ to: "/verify-email", replace: true });
+    else navigate({ to: "/verify-email", search: {}, replace: true });
   }, [user, navigate]);
 
   const signup = mode === "signup";
