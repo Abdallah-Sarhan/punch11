@@ -103,24 +103,33 @@ export type Database = {
       }
       schedule_images: {
         Row: {
+          analysis_status: string | null
+          analyzed_at: string | null
           id: string
           original_filename: string | null
+          raw_ai_result: Json | null
           schedule_id: string | null
           storage_path: string
           uploaded_at: string | null
           user_id: string | null
         }
         Insert: {
+          analysis_status?: string | null
+          analyzed_at?: string | null
           id?: string
           original_filename?: string | null
+          raw_ai_result?: Json | null
           schedule_id?: string | null
           storage_path: string
           uploaded_at?: string | null
           user_id?: string | null
         }
         Update: {
+          analysis_status?: string | null
+          analyzed_at?: string | null
           id?: string
           original_filename?: string | null
+          raw_ai_result?: Json | null
           schedule_id?: string | null
           storage_path?: string
           uploaded_at?: string | null
