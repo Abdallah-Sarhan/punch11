@@ -28,15 +28,19 @@ export const Route = createFileRoute("/auth")({
       },
     ],
   }),
-  validateSearch: (search: Record<string, unknown>): { mode?: Mode } => {
+  validateSearch: (search: Record<string, unknown>): { mode?: Mode; next?: string } => {
     const mode = search['mode'];
-    return mode === "signup" || mode === "login" ? { mode } : {};
+    const next = search['next'];
+    const out: { mode?: Mode; next?: string } = {};
+    if (mode === "signup" || mode === "login") out.mode = mode;
+    if (typeof next === "string" && next.startsWith("/") && !next.startsWith("//")) out.next = next;
+    return out;
   },
   component: AuthPage,
 });
 
 function AuthPage() {
-  const { mode: initialMode } = Route.useSearch();
+  const { mode: initialMode, next } = Route.useSearch();
   const [mode, setMode] = useState<Mode>(initialMode ?? "login");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -51,9 +55,11 @@ function AuthPage() {
 
   useEffect(() => {
     if (!user) return;
-    if (user.email_confirmed_at) navigate({ to: "/dashboard", replace: true });
-    else navigate({ to: "/verify-email", search: {}, replace: true });
-  }, [user, navigate]);
+    if (user.email_confirmed_at) {
+      if (next) window.location.assign(next);
+      else navigate({ to: "/dashboard", replace: true });
+    } else navigate({ to: "/verify-email", search: {}, replace: true });
+  }, [user, navigate, next]);
 
   const signup = mode === "signup";
 
@@ -73,7 +79,7 @@ function AuthPage() {
           email,
           password,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: window.location.origin + (next ?? ""),
             data: { full_name: fullName.trim() },
           },
         });
