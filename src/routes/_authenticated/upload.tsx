@@ -141,21 +141,34 @@ function UploadPage() {
     setAnalysisStage("analyzing");
     setAnalysisError(null);
 
+    let failureMessage: string | null = null;
     try {
       const { data, error } = await supabase.functions.invoke("analyze-schedule", {
         body: { scheduleImageId: uploadedImageId },
       });
-      if (error) throw error;
-
-      const result = data?.result ?? { employees: [] };
-      setEmployees(result.employees ?? []);
-      setAnalysisStage("done");
-    } catch (caught) {
-      setAnalysisStage("error");
-      const message = caught instanceof Error ? caught.message : t("upload.analyzeErrorGeneric");
-      setAnalysisError(message);
-      toast.error(t("upload.analyzeErrorGeneric"));
+      if (error) {
+        failureMessage = t("upload.analyzeErrorGeneric");
+        const ctx = (error as { context?: unknown }).context;
+        if (ctx instanceof Response) {
+          try {
+            const body = await ctx.clone().json();
+            if (body?.error && typeof body.error === "string") failureMessage = body.error;
+          } catch {
+            // ignore non-JSON body
+          }
+        }
+      } else {
+        const result = data?.result ?? { employees: [] };
+        setEmployees(Array.isArray(result.employees) ? result.employees : []);
+        setAnalysisStage("done");
+        return;
+      }
+    } catch {
+      failureMessage = t("upload.analyzeErrorGeneric");
     }
+    setAnalysisStage("error");
+    setAnalysisError(failureMessage);
+    toast.error(t("upload.analyzeErrorGeneric"));
   }
 
   return (
