@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { AlertCircle, Camera, CheckCircle2, FileText, ImageIcon, Loader2, RotateCcw, Sparkles, Upload as UploadIcon, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
@@ -37,6 +37,7 @@ type AnalyzedEmployee = {
 function UploadPage() {
   const { t } = useI18n();
   const { user } = useAuth();
+  const navigate = useNavigate();
 
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -220,7 +221,15 @@ function UploadPage() {
                   ? t("upload.analyzeFoundCount", { count: String(employees.length) })
                   : t("upload.analyzeFoundNone")}
               </p>
-              <p className="mt-3 text-xs text-muted-foreground">{t("upload.reviewComingSoon")}</p>
+              {employees.length > 0 && uploadedImageId ? (
+                <Button
+                  size="lg"
+                  className="mt-4 h-11 w-full"
+                  onClick={() => navigate({ to: "/review/$imageId", params: { imageId: uploadedImageId } })}
+                >
+                  {t("upload.continueToReview")}
+                </Button>
+              ) : null}
             </div>
           ) : null}
 
