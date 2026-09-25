@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Camera, FileText, ImageIcon, Loader2, RotateCcw, Upload as UploadIcon, X } from "lucide-react";
+import { AlertCircle, Camera, CheckCircle2, FileText, ImageIcon, Loader2, RotateCcw, Sparkles, Upload as UploadIcon, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 
@@ -26,6 +26,13 @@ const MAX_SIZE_BYTES = 10 * 1024 * 1024;
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/heic", "image/heif", "application/pdf"];
 
 type Stage = "idle" | "uploading" | "success" | "error";
+type AnalysisStage = "idle" | "analyzing" | "done" | "error";
+
+type AnalyzedEmployee = {
+  name: string;
+  identifier?: string | null;
+  schedule: { date: string; shift_code: string; confidence?: number }[];
+};
 
 function UploadPage() {
   const { t } = useI18n();
@@ -35,6 +42,11 @@ function UploadPage() {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [uploadedImageId, setUploadedImageId] = useState<string | null>(null);
+
+  const [analysisStage, setAnalysisStage] = useState<AnalysisStage>("idle");
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+  const [employees, setEmployees] = useState<AnalyzedEmployee[]>([]);
 
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -45,6 +57,10 @@ function UploadPage() {
     setPreviewUrl(null);
     setStage("idle");
     setErrorMessage(null);
+    setUploadedImageId(null);
+    setAnalysisStage("idle");
+    setAnalysisError(null);
+    setEmployees([]);
   }
 
   function handleFileSelected(selected: File | undefined) {
@@ -97,14 +113,19 @@ function UploadPage() {
         .upload(storagePath, file, { cacheControl: "3600", upsert: false });
       if (uploadError) throw uploadError;
 
-      const { error: insertError } = await supabase.from("schedule_images").insert({
-        schedule_id: scheduleId,
-        user_id: user.id,
-        storage_path: storagePath,
-        original_filename: file.name,
-      });
+      const { data: insertedImage, error: insertError } = await supabase
+        .from("schedule_images")
+        .insert({
+          schedule_id: scheduleId,
+          user_id: user.id,
+          storage_path: storagePath,
+          original_filename: file.name,
+        })
+        .select("id")
+        .single();
       if (insertError) throw insertError;
 
+      setUploadedImageId(insertedImage.id);
       setStage("success");
       toast.success(t("upload.success"));
     } catch (caught) {
@@ -112,6 +133,28 @@ function UploadPage() {
       const message = caught instanceof Error ? caught.message : t("upload.errorGeneric");
       setErrorMessage(message);
       toast.error(t("upload.errorGeneric"));
+    }
+  }
+
+  async function handleAnalyze() {
+    if (!uploadedImageId) return;
+    setAnalysisStage("analyzing");
+    setAnalysisError(null);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("analyze-schedule", {
+        body: { scheduleImageId: uploadedImageId },
+      });
+      if (error) throw error;
+
+      const result = data?.result ?? { employees: [] };
+      setEmployees(result.employees ?? []);
+      setAnalysisStage("done");
+    } catch (caught) {
+      setAnalysisStage("error");
+      const message = caught instanceof Error ? caught.message : t("upload.analyzeErrorGeneric");
+      setAnalysisError(message);
+      toast.error(t("upload.analyzeErrorGeneric"));
     }
   }
 
@@ -140,9 +183,46 @@ function UploadPage() {
           </div>
           <h3 className="text-lg font-semibold text-foreground">{t("upload.successTitle")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("upload.successBody")}</p>
-          <Button size="lg" className="mt-6 h-12 w-full" disabled title={t("common.comingSoon")}>
-            {t("upload.analyze")}
-          </Button>
+
+          {analysisStage === "idle" ? (
+            <Button size="lg" className="mt-6 h-12 w-full" onClick={handleAnalyze}>
+              <Sparkles aria-hidden className="size-4" />
+              {t("upload.analyze")}
+            </Button>
+          ) : null}
+
+          {analysisStage === "analyzing" ? (
+            <div className="mt-6 flex w-full flex-col items-center gap-2 rounded-xl bg-muted p-4">
+              <Loader2 className="size-6 animate-spin text-primary" />
+              <p className="text-sm text-muted-foreground">{t("upload.analyzing")}</p>
+            </div>
+          ) : null}
+
+          {analysisStage === "done" ? (
+            <div className="mt-6 w-full rounded-xl bg-accent p-4 text-center">
+              <CheckCircle2 aria-hidden className="mx-auto size-6 text-primary" />
+              <p className="mt-2 text-sm font-semibold text-foreground">{t("upload.analyzeDone")}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {employees.length > 0
+                  ? t("upload.analyzeFoundCount", { count: String(employees.length) })
+                  : t("upload.analyzeFoundNone")}
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">{t("upload.reviewComingSoon")}</p>
+            </div>
+          ) : null}
+
+          {analysisStage === "error" ? (
+            <div className="mt-6 w-full rounded-xl bg-destructive/10 p-4 text-center">
+              <AlertCircle aria-hidden className="mx-auto size-6 text-destructive" />
+              <p role="alert" className="mt-2 text-sm text-destructive">
+                {analysisError ?? t("upload.analyzeErrorGeneric")}
+              </p>
+              <Button variant="outline" size="lg" className="mt-4 h-12 w-full" onClick={handleAnalyze}>
+                {t("upload.analyzeRetry")}
+              </Button>
+            </div>
+          ) : null}
+
           <Button variant="outline" size="lg" className="mt-3 h-12 w-full" onClick={resetSelection}>
             {t("upload.uploadAnother")}
           </Button>
