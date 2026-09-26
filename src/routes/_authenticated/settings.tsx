@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { BellRing, CreditCard, LayoutList, Loader2, LogOut } from "lucide-react";
@@ -87,7 +87,6 @@ function SettingsPage() {
 
   const placeholders = [
     { icon: BellRing, title: t("settings.notifications"), body: t("settings.notificationsBody") },
-    { icon: LayoutList, title: t("settings.templates"), body: t("settings.templatesBody") },
     { icon: CreditCard, title: t("settings.subscription"), body: t("settings.subscriptionBody") },
   ];
 

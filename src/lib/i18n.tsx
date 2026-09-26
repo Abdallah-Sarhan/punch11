@@ -155,6 +155,18 @@ const en: Dict = {
   "settings.subscriptionBody": "Plans and billing.",
   "settings.saved": "Profile updated",
   "settings.account": "Account",
+
+  "schedule.emptyTitle": "No confirmed shifts yet",
+  "schedule.emptyBody": "Upload and confirm a schedule to see it here.",
+  "shiftTemplates.title": "Shift Templates",
+  "shiftTemplates.subtitle": "Manage the shift types used to read your schedules.",
+  "shiftTemplates.addNew": "Add new template",
+  "shiftTemplates.name": "Name",
+  "shiftTemplates.code": "Code",
+  "shiftTemplates.empty": "No shift templates yet.",
+  "shiftTemplates.crossesMidnight": "Crosses midnight",
+  "shiftTemplates.cancel": "Cancel",
+  "shiftTemplates.addSuccess": "Template added",
 };
 
 const ar: Dict = {
@@ -306,6 +318,18 @@ const ar: Dict = {
   "settings.subscriptionBody": "الخطط والفواتير.",
   "settings.saved": "تم تحديث الملف الشخصي",
   "settings.account": "الحساب",
+
+  "schedule.emptyTitle": "لا توجد شفتات مؤكدة بعد",
+  "schedule.emptyBody": "ارفع جدولًا واعتمده لتظهر شفتاتك هنا.",
+  "shiftTemplates.title": "قوالب الشفتات",
+  "shiftTemplates.subtitle": "أدر أنواع الشفتات المستخدمة في قراءة جداولك.",
+  "shiftTemplates.addNew": "إضافة قالب جديد",
+  "shiftTemplates.name": "الاسم",
+  "shiftTemplates.code": "الرمز",
+  "shiftTemplates.empty": "لا توجد قوالب شفتات بعد.",
+  "shiftTemplates.crossesMidnight": "يعبر منتصف الليل",
+  "shiftTemplates.cancel": "إلغاء",
+  "shiftTemplates.addSuccess": "تمت إضافة القالب",
 };
 
 const dicts: Record<Language, Dict> = { ar, en };
