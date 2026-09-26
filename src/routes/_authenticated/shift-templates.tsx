@@ -30,8 +30,8 @@ type Template = {
   code: string;
   start_time: string;
   end_time: string;
-  crosses_midnight: boolean;
-  enabled: boolean;
+  crosses_midnight: boolean | null;
+  enabled: boolean | null;
 };
 
 function ShiftTemplatesPage() {
@@ -144,7 +144,7 @@ function ShiftTemplatesPage() {
                     {template.crosses_midnight ? ` · ${t("shiftTemplates.crossesMidnight")}` : ""}
                   </p>
                 </div>
-                <Switch checked={template.enabled} onCheckedChange={() => toggleEnabled(template)} />
+                <Switch checked={template.enabled ?? false} onCheckedChange={() => toggleEnabled(template)} />
               </div>
             ))}
           </div>
