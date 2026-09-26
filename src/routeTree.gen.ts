@@ -21,6 +21,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
 import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as AuthenticatedShiftTemplatesRouteImport } from './routes/_authenticated/shift-templates'
 import { Route as AuthenticatedUploadRouteImport } from './routes/_authenticated/upload'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedReviewImageIdRouteImport } from './routes/_authenticated/review.$imageId'
@@ -85,6 +86,12 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedShiftTemplatesRoute =
+  AuthenticatedShiftTemplatesRouteImport.update({
+    id: '/shift-templates',
+    path: '/shift-templates',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedUploadRoute = AuthenticatedUploadRouteImport.update({
   id: '/upload',
   path: '/upload',
@@ -114,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/shift-templates': typeof AuthenticatedShiftTemplatesRoute
   '/upload': typeof AuthenticatedUploadRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/review/$imageId': typeof AuthenticatedReviewImageIdRoute
@@ -130,6 +138,7 @@ export interface FileRoutesByTo {
   '/onboarding': typeof AuthenticatedOnboardingRoute
   '/schedule': typeof AuthenticatedScheduleRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/shift-templates': typeof AuthenticatedShiftTemplatesRoute
   '/upload': typeof AuthenticatedUploadRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/review/$imageId': typeof AuthenticatedReviewImageIdRoute
@@ -148,6 +157,7 @@ export interface FileRoutesById {
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
   '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/_authenticated/shift-templates': typeof AuthenticatedShiftTemplatesRoute
   '/_authenticated/upload': typeof AuthenticatedUploadRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/review/$imageId': typeof AuthenticatedReviewImageIdRoute
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/schedule'
     | '/settings'
+    | '/shift-templates'
     | '/upload'
     | '/.lovable/oauth/consent'
     | '/review/$imageId'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/onboarding'
     | '/schedule'
     | '/settings'
+    | '/shift-templates'
     | '/upload'
     | '/.lovable/oauth/consent'
     | '/review/$imageId'
@@ -199,6 +211,7 @@ export interface FileRouteTypes {
     | '/_authenticated/onboarding'
     | '/_authenticated/schedule'
     | '/_authenticated/settings'
+    | '/_authenticated/shift-templates'
     | '/_authenticated/upload'
     | '/.lovable/oauth/consent'
     | '/_authenticated/review/$imageId'
@@ -302,6 +315,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/shift-templates': {
+      id: '/_authenticated/shift-templates'
+      path: '/shift-templates'
+      fullPath: '/shift-templates'
+      preLoaderRoute: typeof AuthenticatedShiftTemplatesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/upload': {
       id: '/_authenticated/upload'
       path: '/upload'
@@ -331,6 +351,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
   AuthenticatedScheduleRoute: typeof AuthenticatedScheduleRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
+  AuthenticatedShiftTemplatesRoute: typeof AuthenticatedShiftTemplatesRoute
   AuthenticatedUploadRoute: typeof AuthenticatedUploadRoute
   AuthenticatedReviewImageIdRoute: typeof AuthenticatedReviewImageIdRoute
 }
@@ -340,6 +361,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOnboardingRoute: AuthenticatedOnboardingRoute,
   AuthenticatedScheduleRoute: AuthenticatedScheduleRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
+  AuthenticatedShiftTemplatesRoute: AuthenticatedShiftTemplatesRoute,
   AuthenticatedUploadRoute: AuthenticatedUploadRoute,
   AuthenticatedReviewImageIdRoute: AuthenticatedReviewImageIdRoute,
 }

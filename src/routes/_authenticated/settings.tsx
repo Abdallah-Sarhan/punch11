@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { BellRing, CreditCard, LayoutList, Loader2, LogOut } from "lucide-react";
@@ -87,7 +87,6 @@ function SettingsPage() {
 
   const placeholders = [
     { icon: BellRing, title: t("settings.notifications"), body: t("settings.notificationsBody") },
-    { icon: LayoutList, title: t("settings.templates"), body: t("settings.templatesBody") },
     { icon: CreditCard, title: t("settings.subscription"), body: t("settings.subscriptionBody") },
   ];
 
@@ -162,6 +161,20 @@ function SettingsPage() {
             {t("settings.more")}
           </h2>
           <ul className="space-y-3">
+            <li>
+              <Link
+                to="/shift-templates"
+                className="surface-card flex min-h-16 w-full items-center gap-3 p-4 text-start"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
+                  <LayoutList aria-hidden className="size-5" />
+                </span>
+                <span className="flex-1">
+                  <span className="block text-sm font-semibold text-foreground">{t("settings.templates")}</span>
+                  <span className="block text-xs text-muted-foreground">{t("settings.templatesBody")}</span>
+                </span>
+              </Link>
+            </li>
             {placeholders.map(({ icon: Icon, title, body }) => (
               <li key={title}>
                 <button
