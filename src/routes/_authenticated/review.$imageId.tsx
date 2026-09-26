@@ -59,7 +59,7 @@ function ReviewPage() {
 
   function selectEmployee(index: number) {
     setSelectedIndex(index);
-    setRows(employees[index].schedule);
+    setRows(employees[index]?.schedule ?? []);
     setOffDates({});
     setStep("review");
   }
@@ -113,7 +113,10 @@ function ReviewPage() {
   }, [uniqueCodes.join(","), user?.id]);
 
   function updateTemplateTime(code: string, field: "start" | "end", value: string) {
-    setNewTemplates((prev) => ({ ...prev, [code]: { ...prev[code], [field]: value } }));
+    setNewTemplates((prev) => ({
+      ...prev,
+      [code]: { start: "09:00", end: "17:00", ...prev[code], [field]: value },
+    }));
   }
 
   async function handleConfirm() {
@@ -168,7 +171,7 @@ function ReviewPage() {
           };
         }
 
-        const templateId = codeToTemplateId[row.shift_code];
+        const templateId = codeToTemplateId[row.shift_code] ?? null;
         const times = newTemplates[row.shift_code] ?? { start: "09:00", end: "17:00" };
         const crossesMidnight = times.end <= times.start;
         const endDate = crossesMidnight
