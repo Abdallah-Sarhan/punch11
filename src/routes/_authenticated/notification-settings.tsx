@@ -58,7 +58,7 @@ function NotificationSettingsPage() {
       .order("created_at", { ascending: true });
 
     if (error) setIsError(true);
-    else setRules((data ?? []).map((r) => ({ ...r, enabled: r.enabled ?? true, reference: r.reference ?? "start" })));
+    else setRules((data ?? []).map((r) => ({ id: r.id, name: r.name, notification_type: r.notification_type, offset_minutes: r.offset_minutes, reference: r.reference ?? "start", enabled: r.enabled ?? true })));
     setIsLoading(false);
   }
 
