@@ -86,7 +86,6 @@ function SettingsPage() {
   }
 
   const placeholders = [
-    { icon: BellRing, title: t("settings.notifications"), body: t("settings.notificationsBody") },
     { icon: CreditCard, title: t("settings.subscription"), body: t("settings.subscriptionBody") },
   ];
 
@@ -172,6 +171,20 @@ function SettingsPage() {
                 <span className="flex-1">
                   <span className="block text-sm font-semibold text-foreground">{t("settings.templates")}</span>
                   <span className="block text-xs text-muted-foreground">{t("settings.templatesBody")}</span>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/notification-settings"
+                className="surface-card flex min-h-16 w-full items-center gap-3 p-4 text-start"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-secondary text-secondary-foreground">
+                  <BellRing aria-hidden className="size-5" />
+                </span>
+                <span className="flex-1">
+                  <span className="block text-sm font-semibold text-foreground">{t("settings.notifications")}</span>
+                  <span className="block text-xs text-muted-foreground">{t("settings.notificationsBody")}</span>
                 </span>
               </Link>
             </li>

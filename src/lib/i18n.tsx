@@ -167,6 +167,16 @@ const en: Dict = {
   "shiftTemplates.crossesMidnight": "Crosses midnight",
   "shiftTemplates.cancel": "Cancel",
   "shiftTemplates.addSuccess": "Template added",
+
+  "notificationSettings.title": "Notification Settings",
+  "notificationSettings.subtitle": "Choose when you want to be reminded about your shifts.",
+  "notificationSettings.shiftReminder": "Shift Reminder",
+  "notificationSettings.punchIn": "Punch In",
+  "notificationSettings.middlePunch": "Middle Punch",
+  "notificationSettings.punchOut": "Punch Out",
+  "notificationSettings.minutesFrom": "minutes from",
+  "notificationSettings.shiftStart": "shift start",
+  "notificationSettings.shiftEnd": "shift end",
 };
 
 const ar: Dict = {
@@ -330,6 +340,16 @@ const ar: Dict = {
   "shiftTemplates.crossesMidnight": "يعبر منتصف الليل",
   "shiftTemplates.cancel": "إلغاء",
   "shiftTemplates.addSuccess": "تمت إضافة القالب",
+
+  "notificationSettings.title": "إعدادات التنبيهات",
+  "notificationSettings.subtitle": "اختر متى تحب أن يتم تذكيرك بشفتاتك.",
+  "notificationSettings.shiftReminder": "تذكير قبل الشفت",
+  "notificationSettings.punchIn": "بصمة الحضور",
+  "notificationSettings.middlePunch": "بصمة منتصف الشفت",
+  "notificationSettings.punchOut": "بصمة الانصراف",
+  "notificationSettings.minutesFrom": "دقيقة من",
+  "notificationSettings.shiftStart": "بداية الشفت",
+  "notificationSettings.shiftEnd": "نهاية الشفت",
 };
 
 const dicts: Record<Language, Dict> = { ar, en };
