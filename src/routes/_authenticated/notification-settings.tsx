@@ -6,8 +6,10 @@ import { toast } from "sonner";
 import { AppShell } from "@/components/app/app-shell";
 import { ErrorState, SectionSkeleton } from "@/components/app/states";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
+import { enablePushNotifications } from "@/lib/push-notifications";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 
@@ -46,6 +48,7 @@ function NotificationSettingsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [pushState, setPushState] = useState<"idle" | "enabling" | "enabled" | "error">("idle");
 
   async function load() {
     if (!user) return;
@@ -96,8 +99,38 @@ function NotificationSettingsPage() {
     else toast.success(t("common.save"));
   }
 
+  async function handleEnablePush() {
+    if (!user) return;
+    setPushState("enabling");
+    const result = await enablePushNotifications(user.id);
+    if (result.ok) {
+      setPushState("enabled");
+      toast.success(t("notificationSettings.pushEnabled"));
+    } else {
+      setPushState("error");
+      toast.error(t("notificationSettings.pushError"));
+    }
+  }
+
   return (
     <AppShell title={t("notificationSettings.title")} subtitle={t("notificationSettings.subtitle")}>
+      <div className="surface-card mb-4 flex items-center gap-3 p-4">
+        <div className="flex-1">
+          <p className="text-sm font-semibold text-foreground">{t("notificationSettings.pushTitle")}</p>
+          <p className="text-xs text-muted-foreground">{t("notificationSettings.pushBody")}</p>
+        </div>
+        <Button
+          size="sm"
+          disabled={pushState === "enabling" || pushState === "enabled"}
+          onClick={handleEnablePush}
+        >
+          {pushState === "enabling"
+            ? t("notificationSettings.pushEnabling")
+            : pushState === "enabled"
+              ? t("notificationSettings.pushEnabled")
+              : t("notificationSettings.pushEnable")}
+        </Button>
+      </div>
       {isLoading ? (
         <SectionSkeleton rows={4} />
       ) : isError ? (
