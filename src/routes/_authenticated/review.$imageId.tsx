@@ -155,7 +155,10 @@ function ReviewPage() {
   }, [uniqueCodes.join(","), user?.id]);
 
   function updateTemplateTime(code: string, field: "start" | "end", value: string) {
-    setNewTemplates((prev) => ({ ...prev, [code]: { ...prev[code], [field]: value } }));
+    setNewTemplates((prev) => ({
+      ...prev,
+      [code]: { start: "09:00", end: "17:00", ...prev[code], [field]: value },
+    }));
   }
 
   async function handleConfirm() {
@@ -211,7 +214,7 @@ function ReviewPage() {
           : { data: [], error: null };
       if (templateFetchError) throw templateFetchError;
 
-      const templateById: Record<string, { start_time: string; end_time: string; crosses_midnight: boolean }> = {};
+      const templateById: Record<string, { start_time: string; end_time: string; crosses_midnight: boolean | null }> = {};
       (templateRows ?? []).forEach((tpl) => {
         templateById[tpl.id] = tpl;
       });
@@ -233,7 +236,7 @@ function ReviewPage() {
         }
 
         const templateId = codeToTemplateId[row.shift_code];
-        const template = templateById[templateId];
+        const template = templateId ? templateById[templateId] : undefined;
         const startTime = (template?.start_time ?? "09:00:00").slice(0, 5);
         const endTime = (template?.end_time ?? "17:00:00").slice(0, 5);
         const crossesMidnight = template?.crosses_midnight ?? endTime <= startTime;
@@ -242,7 +245,7 @@ function ReviewPage() {
         return {
           user_id: user.id,
           schedule_id: scheduleId,
-          shift_template_id: templateId,
+          shift_template_id: templateId ?? null,
           shift_date: row.date,
           start_datetime: zonedTimeToUtcISOString(row.date, startTime, timezone),
           end_datetime: zonedTimeToUtcISOString(endDateStr, endTime, timezone),
