@@ -177,6 +177,12 @@ const en: Dict = {
   "notificationSettings.minutesFrom": "minutes from",
   "notificationSettings.shiftStart": "shift start",
   "notificationSettings.shiftEnd": "shift end",
+  "notificationSettings.pushTitle": "Push notifications",
+  "notificationSettings.pushBody": "Turn on notifications for this device to receive shift reminders.",
+  "notificationSettings.pushEnable": "Enable",
+  "notificationSettings.pushEnabling": "Enabling…",
+  "notificationSettings.pushEnabled": "Enabled",
+  "notificationSettings.pushError": "Couldn't enable notifications. Please try again.",
 };
 
 const ar: Dict = {
@@ -350,6 +356,12 @@ const ar: Dict = {
   "notificationSettings.minutesFrom": "دقيقة من",
   "notificationSettings.shiftStart": "بداية الشفت",
   "notificationSettings.shiftEnd": "نهاية الشفت",
+  "notificationSettings.pushTitle": "الإشعارات الفورية",
+  "notificationSettings.pushBody": "فعّل الإشعارات لهذا الجهاز لاستقبال تذكيرات الشفتات.",
+  "notificationSettings.pushEnable": "تفعيل",
+  "notificationSettings.pushEnabling": "جارٍ التفعيل…",
+  "notificationSettings.pushEnabled": "مُفعّل",
+  "notificationSettings.pushError": "لم نتمكن من تفعيل الإشعارات. حاول مرة أخرى.",
 };
 
 const dicts: Record<Language, Dict> = { ar, en };
