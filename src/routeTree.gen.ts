@@ -17,6 +17,7 @@ import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as VerifyEmailRouteImport } from './routes/verify-email'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthenticatedAddShiftRouteImport } from './routes/_authenticated/add-shift'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedNotificationSettingsRouteImport } from './routes/_authenticated/notification-settings'
 import { Route as AuthenticatedOnboardingRouteImport } from './routes/_authenticated/onboarding'
@@ -25,6 +26,7 @@ import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedShiftTemplatesRouteImport } from './routes/_authenticated/shift-templates'
 import { Route as AuthenticatedUploadRouteImport } from './routes/_authenticated/upload'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as AuthenticatedEditShiftShiftIdRouteImport } from './routes/_authenticated/edit-shift.$shiftId'
 import { Route as AuthenticatedReviewImageIdRouteImport } from './routes/_authenticated/review.$imageId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -67,6 +69,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthenticatedAddShiftRoute = AuthenticatedAddShiftRouteImport.update({
+  id: '/add-shift',
+  path: '/add-shift',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -109,6 +116,12 @@ const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   path: '/.lovable/oauth/consent',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedEditShiftShiftIdRoute =
+  AuthenticatedEditShiftShiftIdRouteImport.update({
+    id: '/edit-shift/$shiftId',
+    path: '/edit-shift/$shiftId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedReviewImageIdRoute =
   AuthenticatedReviewImageIdRouteImport.update({
     id: '/review/$imageId',
@@ -124,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/add-shift': typeof AuthenticatedAddShiftRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/notification-settings': typeof AuthenticatedNotificationSettingsRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -132,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/shift-templates': typeof AuthenticatedShiftTemplatesRoute
   '/upload': typeof AuthenticatedUploadRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/edit-shift/$shiftId': typeof AuthenticatedEditShiftShiftIdRoute
   '/review/$imageId': typeof AuthenticatedReviewImageIdRoute
 }
 export interface FileRoutesByTo {
@@ -142,6 +157,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/add-shift': typeof AuthenticatedAddShiftRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/notification-settings': typeof AuthenticatedNotificationSettingsRoute
   '/onboarding': typeof AuthenticatedOnboardingRoute
@@ -150,6 +166,7 @@ export interface FileRoutesByTo {
   '/shift-templates': typeof AuthenticatedShiftTemplatesRoute
   '/upload': typeof AuthenticatedUploadRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/edit-shift/$shiftId': typeof AuthenticatedEditShiftShiftIdRoute
   '/review/$imageId': typeof AuthenticatedReviewImageIdRoute
 }
 export interface FileRoutesById {
@@ -162,6 +179,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/verify-email': typeof VerifyEmailRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/_authenticated/add-shift': typeof AuthenticatedAddShiftRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/notification-settings': typeof AuthenticatedNotificationSettingsRoute
   '/_authenticated/onboarding': typeof AuthenticatedOnboardingRoute
@@ -170,6 +188,7 @@ export interface FileRoutesById {
   '/_authenticated/shift-templates': typeof AuthenticatedShiftTemplatesRoute
   '/_authenticated/upload': typeof AuthenticatedUploadRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/_authenticated/edit-shift/$shiftId': typeof AuthenticatedEditShiftShiftIdRoute
   '/_authenticated/review/$imageId': typeof AuthenticatedReviewImageIdRoute
 }
 export interface FileRouteTypes {
@@ -182,6 +201,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-email'
     | '/.well-known/oauth-protected-resource'
+    | '/add-shift'
     | '/dashboard'
     | '/notification-settings'
     | '/onboarding'
@@ -190,6 +210,7 @@ export interface FileRouteTypes {
     | '/shift-templates'
     | '/upload'
     | '/.lovable/oauth/consent'
+    | '/edit-shift/$shiftId'
     | '/review/$imageId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -200,6 +221,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-email'
     | '/.well-known/oauth-protected-resource'
+    | '/add-shift'
     | '/dashboard'
     | '/notification-settings'
     | '/onboarding'
@@ -208,6 +230,7 @@ export interface FileRouteTypes {
     | '/shift-templates'
     | '/upload'
     | '/.lovable/oauth/consent'
+    | '/edit-shift/$shiftId'
     | '/review/$imageId'
   id:
     | '__root__'
@@ -219,6 +242,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-email'
     | '/.well-known/oauth-protected-resource'
+    | '/_authenticated/add-shift'
     | '/_authenticated/dashboard'
     | '/_authenticated/notification-settings'
     | '/_authenticated/onboarding'
@@ -227,6 +251,7 @@ export interface FileRouteTypes {
     | '/_authenticated/shift-templates'
     | '/_authenticated/upload'
     | '/.lovable/oauth/consent'
+    | '/_authenticated/edit-shift/$shiftId'
     | '/_authenticated/review/$imageId'
   fileRoutesById: FileRoutesById
 }
@@ -300,6 +325,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/add-shift': {
+      id: '/_authenticated/add-shift'
+      path: '/add-shift'
+      fullPath: '/add-shift'
+      preLoaderRoute: typeof AuthenticatedAddShiftRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -356,6 +388,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/edit-shift/$shiftId': {
+      id: '/_authenticated/edit-shift/$shiftId'
+      path: '/edit-shift/$shiftId'
+      fullPath: '/edit-shift/$shiftId'
+      preLoaderRoute: typeof AuthenticatedEditShiftShiftIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/review/$imageId': {
       id: '/_authenticated/review/$imageId'
       path: '/review/$imageId'
@@ -367,6 +406,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAddShiftRoute: typeof AuthenticatedAddShiftRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedNotificationSettingsRoute: typeof AuthenticatedNotificationSettingsRoute
   AuthenticatedOnboardingRoute: typeof AuthenticatedOnboardingRoute
@@ -374,10 +414,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedShiftTemplatesRoute: typeof AuthenticatedShiftTemplatesRoute
   AuthenticatedUploadRoute: typeof AuthenticatedUploadRoute
+  AuthenticatedEditShiftShiftIdRoute: typeof AuthenticatedEditShiftShiftIdRoute
   AuthenticatedReviewImageIdRoute: typeof AuthenticatedReviewImageIdRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAddShiftRoute: AuthenticatedAddShiftRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedNotificationSettingsRoute:
     AuthenticatedNotificationSettingsRoute,
@@ -386,6 +428,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedShiftTemplatesRoute: AuthenticatedShiftTemplatesRoute,
   AuthenticatedUploadRoute: AuthenticatedUploadRoute,
+  AuthenticatedEditShiftShiftIdRoute: AuthenticatedEditShiftShiftIdRoute,
   AuthenticatedReviewImageIdRoute: AuthenticatedReviewImageIdRoute,
 }
 

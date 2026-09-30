@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CalendarDays, Moon } from "lucide-react";
+import { CalendarDays, Moon, Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { AppShell } from "@/components/app/app-shell";

@@ -161,17 +161,11 @@ function Dashboard() {
             {t("home.quickActions")}
           </h2>
           <div className="space-y-3">
-            <Button
-              variant="outline"
-              size="lg"
-              disabled
-              className="h-14 w-full justify-start gap-3 text-base"
-            >
-              <CalendarPlus aria-hidden className="size-5" />
-              <span className="flex-1 text-start">{t("home.addManual")}</span>
-              <span className="text-xs font-semibold text-muted-foreground">
-                {t("common.comingSoon")}
-              </span>
+            <Button asChild variant="outline" size="lg" className="h-14 w-full justify-start gap-3 text-base">
+              <Link to="/add-shift">
+                <CalendarPlus aria-hidden className="size-5" />
+                <span className="flex-1 text-start">{t("home.addManual")}</span>
+              </Link>
             </Button>
             <Button asChild variant="secondary" size="lg" className="h-14 w-full justify-start gap-3 text-base">
               <Link to="/upload">
