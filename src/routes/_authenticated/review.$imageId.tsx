@@ -22,8 +22,13 @@ type Step = "loading" | "select" | "review" | "confirming" | "done" | "error";
 // correct UTC ISO string, using the Intl API (no external library needed).
 // This is what was missing before — times were treated as if already UTC.
 function zonedTimeToUtcISOString(dateStr: string, timeStr: string, timeZone: string): string {
-  const [year, month, day] = dateStr.split("-").map(Number);
-  const [hour, minute] = timeStr.split(":").map(Number);
+  const dateParts = dateStr.split("-").map(Number);
+  const year = dateParts[0] ?? 0;
+  const month = dateParts[1] ?? 1;
+  const day = dateParts[2] ?? 1;
+  const timeParts = timeStr.split(":").map(Number);
+  const hour = timeParts[0] ?? 0;
+  const minute = timeParts[1] ?? 0;
   const asUTC = Date.UTC(year, month - 1, day, hour, minute, 0);
 
   try {
@@ -42,8 +47,15 @@ function zonedTimeToUtcISOString(dateStr: string, timeStr: string, timeZone: str
     parts.forEach((p) => {
       if (p.type !== "literal") map[p.type] = p.value;
     });
-    const hourValue = Number(map.hour) === 24 ? 0 : Number(map.hour);
-    const asTZ = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), hourValue, Number(map.minute), Number(map.second));
+    const hourValue = Number(map['hour'] ?? 0) === 24 ? 0 : Number(map['hour'] ?? 0);
+    const asTZ = Date.UTC(
+      Number(map['year'] ?? 0),
+      Number(map['month'] ?? 1) - 1,
+      Number(map['day'] ?? 1),
+      hourValue,
+      Number(map['minute'] ?? 0),
+      Number(map['second'] ?? 0)
+    );
     const diff = asUTC - asTZ;
     return new Date(asUTC + diff).toISOString();
   } catch {
@@ -101,7 +113,7 @@ function ReviewPage() {
 
   function selectEmployee(index: number) {
     setSelectedIndex(index);
-    setRows(employees[index].schedule);
+    setRows(employees[index]?.schedule ?? []);
     setOffDates({});
     setStep("review");
   }
