@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
+import type { TablesInsert } from "@/integrations/supabase/types";
 import { useAuth, useProfile } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
 
@@ -21,7 +22,7 @@ type Template = {
   code: string;
   start_time: string;
   end_time: string;
-  crosses_midnight: boolean;
+  crosses_midnight: boolean | null;
 };
 
 function zonedTimeToUtcISOString(dateStr: string, timeStr: string, timeZone: string): string {
@@ -115,7 +116,7 @@ function EditShiftPage() {
       setDate(shift.shift_date);
       setIsDayOff(shift.status === "off");
       setScheduleId(shift.schedule_id);
-      setTemplateId(shift.shift_template_id ?? (tpl && tpl.length > 0 ? tpl[0].id : ""));
+      setTemplateId(shift.shift_template_id ?? (tpl && tpl.length > 0 ? (tpl[0]?.id ?? "") : ""));
       setIsLoading(false);
     }
     load();
@@ -132,7 +133,7 @@ function EditShiftPage() {
     try {
       const timezone = profile?.timezone || "UTC";
 
-      let payload: Record<string, unknown>;
+      let payload: TablesInsert<"user_shifts">;
       if (isDayOff) {
         const midnight = zonedTimeToUtcISOString(date, "00:00", timezone);
         payload = {
