@@ -95,7 +95,12 @@ function SchedulePage() {
       ) : (
         <div className="surface-card divide-y divide-border">
           {shifts.map((shift) => (
-            <div key={shift.id} className="flex items-center gap-3 p-4">
+            <Link
+              key={shift.id}
+              to="/edit-shift/$shiftId"
+              params={{ shiftId: shift.id }}
+              className="flex items-center gap-3 p-4 active:opacity-70"
+            >
               <div className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
                 {shift.status === "off" ? (
                   <Moon aria-hidden className="size-5" />
@@ -116,10 +121,16 @@ function SchedulePage() {
                       )} – ${formatTime(shift.end_datetime, locale)}`}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}
+      <Button asChild size="lg" className="mt-4 h-14 w-full gap-2">
+        <Link to="/add-shift">
+          <Plus aria-hidden className="size-5" />
+          {t("home.addManual")}
+        </Link>
+      </Button>
     </AppShell>
   );
 }
