@@ -150,6 +150,7 @@ export type Database = {
           body: string | null
           created_at: string | null
           id: string
+          last_error: string | null
           notification_type: string
           rule_id: string | null
           scheduled_for: string
@@ -163,6 +164,7 @@ export type Database = {
           body?: string | null
           created_at?: string | null
           id?: string
+          last_error?: string | null
           notification_type: string
           rule_id?: string | null
           scheduled_for: string
@@ -176,6 +178,7 @@ export type Database = {
           body?: string | null
           created_at?: string | null
           id?: string
+          last_error?: string | null
           notification_type?: string
           rule_id?: string | null
           scheduled_for?: string

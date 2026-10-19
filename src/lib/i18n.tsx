@@ -181,6 +181,11 @@ const en: Dict = {
   "shiftTemplates.crossesMidnight": "Crosses midnight",
   "shiftTemplates.cancel": "Cancel",
   "shiftTemplates.addSuccess": "Template added",
+  "shiftTemplates.delete": "Delete",
+  "shiftTemplates.deleteTitle": "Delete this template?",
+  "shiftTemplates.deleteBody": "This will permanently remove the shift type.",
+  "shiftTemplates.deleteInUse": "This template is used by existing shifts or code mappings, so it can't be deleted. You can turn it off instead.",
+  "shiftTemplates.deleteSuccess": "Template deleted",
 
   "notificationSettings.title": "Notification Settings",
   "notificationSettings.subtitle": "Choose when you want to be reminded about your shifts.",
@@ -374,6 +379,11 @@ const ar: Dict = {
   "shiftTemplates.crossesMidnight": "يعبر منتصف الليل",
   "shiftTemplates.cancel": "إلغاء",
   "shiftTemplates.addSuccess": "تمت إضافة القالب",
+  "shiftTemplates.delete": "حذف",
+  "shiftTemplates.deleteTitle": "حذف هذا القالب؟",
+  "shiftTemplates.deleteBody": "سيتم حذف نوع الشفت نهائيًا.",
+  "shiftTemplates.deleteInUse": "هذا القالب مستخدم في شفتات موجودة أو رموز مسجّلة، لذلك لا يمكن حذفه. يمكنك إيقافه بدلًا من ذلك.",
+  "shiftTemplates.deleteSuccess": "تم حذف القالب",
 
   "notificationSettings.title": "إعدادات التنبيهات",
   "notificationSettings.subtitle": "اختر متى تحب أن يتم تذكيرك بشفتاتك.",
