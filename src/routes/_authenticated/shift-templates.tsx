@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LayoutList, Loader2, Plus } from "lucide-react";
+import { LayoutList, Loader2, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
@@ -8,6 +8,16 @@ import { EmptyState, ErrorState, SectionSkeleton } from "@/components/app/states
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -48,6 +58,8 @@ function ShiftTemplatesPage() {
   const [start, setStart] = useState("09:00");
   const [end, setEnd] = useState("17:00");
   const [saving, setSaving] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Template | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   async function load() {
     if (!user) return;
@@ -114,6 +126,30 @@ function ShiftTemplatesPage() {
       toast.error(t("common.errorBody"));
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function handleDelete() {
+    if (!user || !deleteTarget) return;
+    setDeleting(true);
+    try {
+      const [mappingUse, shiftUse] = await Promise.all([
+        supabase.from("shift_code_mappings").select("id").eq("shift_template_id", deleteTarget.id).limit(1),
+        supabase.from("user_shifts").select("id").eq("shift_template_id", deleteTarget.id).limit(1),
+      ]);
+      if ((mappingUse.data?.length ?? 0) > 0 || (shiftUse.data?.length ?? 0) > 0) {
+        toast.error(t("shiftTemplates.deleteInUse"));
+        return;
+      }
+      const { error } = await supabase.from("shift_templates").delete().eq("id", deleteTarget.id);
+      if (error) throw error;
+      setTemplates((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      toast.success(t("shiftTemplates.deleteSuccess"));
+    } catch {
+      toast.error(t("common.errorBody"));
+    } finally {
+      setDeleting(false);
+      setDeleteTarget(null);
     }
   }
 
