@@ -272,7 +272,7 @@ function ReviewPage() {
 
       const { error: scheduleUpdateError } = await supabase
         .from("work_schedules")
-        .update({ status: "active" })
+        .update({ status: "active", selected_employee_name: employees[selectedIndex].name })
         .eq("id", scheduleId);
       if (scheduleUpdateError) throw scheduleUpdateError;
 
