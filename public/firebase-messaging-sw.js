@@ -16,7 +16,7 @@ messaging.onBackgroundMessage((payload) => {
   const title = payload.notification?.title || "Shiftly";
   const options = {
     body: payload.notification?.body || "",
-    icon: "/favicon.ico",
+    icon: "/icon-192.png",
   };
   self.registration.showNotification(title, options);
 });
