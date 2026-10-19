@@ -417,6 +417,7 @@ export type Database = {
           name: string | null
           schedule_period_end: string | null
           schedule_period_start: string | null
+          selected_employee_name: string | null
           source_type: string | null
           status: string | null
           user_id: string | null
@@ -427,6 +428,7 @@ export type Database = {
           name?: string | null
           schedule_period_end?: string | null
           schedule_period_start?: string | null
+          selected_employee_name?: string | null
           source_type?: string | null
           status?: string | null
           user_id?: string | null
@@ -437,6 +439,7 @@ export type Database = {
           name?: string | null
           schedule_period_end?: string | null
           schedule_period_start?: string | null
+          selected_employee_name?: string | null
           source_type?: string | null
           status?: string | null
           user_id?: string | null
