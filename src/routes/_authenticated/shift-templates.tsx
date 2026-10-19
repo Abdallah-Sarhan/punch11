@@ -180,6 +180,15 @@ function ShiftTemplatesPage() {
                     {template.crosses_midnight ? ` · ${t("shiftTemplates.crossesMidnight")}` : ""}
                   </p>
                 </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-9 text-muted-foreground hover:text-destructive"
+                  aria-label={t("shiftTemplates.delete")}
+                  onClick={() => setDeleteTarget(template)}
+                >
+                  <Trash2 aria-hidden className="size-4" />
+                </Button>
                 <Switch checked={template.enabled ?? false} onCheckedChange={() => toggleEnabled(template)} />
               </div>
             ))}
@@ -221,6 +230,30 @@ function ShiftTemplatesPage() {
             {t("shiftTemplates.addNew")}
           </Button>
         )}
+
+        <AlertDialog open={deleteTarget !== null} onOpenChange={(open) => { if (!open) setDeleteTarget(null); }}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>{t("shiftTemplates.deleteTitle")}</AlertDialogTitle>
+              <AlertDialogDescription>
+                {deleteTarget ? `${deleteTarget.name} · ${deleteTarget.code}` : ""} —{" "}
+                {t("shiftTemplates.deleteBody")}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>{t("shiftTemplates.cancel")}</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={(event) => {
+                  event.preventDefault();
+                  handleDelete();
+                }}
+              >
+                {deleting ? <Loader2 className="size-4 animate-spin" /> : t("shiftTemplates.delete")}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     </AppShell>
   );
