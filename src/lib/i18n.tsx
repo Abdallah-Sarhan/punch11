@@ -1,3 +1,4 @@
+import type React from "react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Language = "ar" | "en";
@@ -411,7 +412,11 @@ type I18nValue = {
   t: (key: string, vars?: Record<string, string>) => string;
 };
 
-const I18nContext = createContext<I18nValue | null>(null);
+// Keep one context instance across hot reloads so providers and consumers always match.
+const globalKey = "__shiftly_i18n_context__";
+const I18nContext: React.Context<I18nValue | null> =
+  ((globalThis as Record<string, unknown>)[globalKey] as React.Context<I18nValue | null> | undefined) ??
+  ((globalThis as Record<string, unknown>)[globalKey] = createContext<I18nValue | null>(null)) as React.Context<I18nValue | null>;
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("ar");
