@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Schedule Pal",
+    "name": "Shiftly",
     "slug": "p67e842aa5f5b45629c7c1f9466212e43",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p67e842aa5f5b45629c7c1f9466212e43",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,8 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      "expo-secure-store"
     ],
     "android": {
       "package": "app.schedulepal.dp7vxz"

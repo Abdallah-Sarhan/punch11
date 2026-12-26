@@ -1,22 +1,21 @@
-import { Link, Stack } from "expo-router";
+import { Link } from "expo-router";
 import { Pressable, View } from "react-native";
 
-import { Text } from "@/components/ui/Text";
+import { T } from "@/components/T";
+import { useT } from "@/lib/i18n";
 
 export default function NotFoundScreen() {
+  const { t } = useT();
   return (
-    <>
-      <Stack.Screen options={{ title: "Oops!" }} />
-      <View className="flex-1 items-center justify-center bg-background p-6">
-        <Text variant="title" className="mb-4">
-          Screen not found
-        </Text>
-        <Link href="/" asChild>
-          <Pressable className="min-h-[44px] min-w-[44px] items-center justify-center px-4">
-            <Text className="text-primary underline">Go to home screen</Text>
-          </Pressable>
-        </Link>
-      </View>
-    </>
+    <View className="flex-1 items-center justify-center gap-inset bg-background p-margin">
+      <T className="text-[22px] font-bold" style={{ textAlign: "center" }}>
+        {t.notFound}
+      </T>
+      <Link href="/" asChild>
+        <Pressable accessibilityRole="link" className="min-h-[44px] justify-center px-inset active:opacity-60">
+          <T className="font-semibold text-primary">{t.goHome}</T>
+        </Pressable>
+      </Link>
+    </View>
   );
 }

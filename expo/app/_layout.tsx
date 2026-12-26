@@ -14,8 +14,10 @@ import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-pre
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
 import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
+import { AlertsSync } from "../components/AlertsSync";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { useT } from "../lib/i18n";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -57,6 +59,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
+  const { t } = useT();
 
   useLayoutEffect(() => {
     // Native applies app.json's userInterfaceStyle itself; on web nothing reads it, so seed NativeWind's store.
@@ -84,6 +87,7 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
+                <AlertsSync />
                 <StatusBar style="auto" />
                 <ExpandHost>
                   <Stack
@@ -91,7 +95,10 @@ export default function RootLayout() {
                       headerShown: false,
                       ...platformStackOptions,
                     }}
-                  />
+                  >
+                    <Stack.Screen name="(tabs)" />
+                    <Stack.Screen name="add-shift" options={{ presentation: "modal", headerShown: true, title: t.addShift }} />
+                  </Stack>
                 </ExpandHost>
                 <ToastHost />
               </ThemeProvider>
