@@ -24,6 +24,7 @@ export type Database = {
           token: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           enabled?: boolean | null
@@ -55,6 +56,7 @@ export type Database = {
           reference: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           enabled?: boolean | null
@@ -85,6 +87,7 @@ export type Database = {
           preferred_language: string | null
           timezone: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           full_name?: string | null
@@ -113,6 +116,7 @@ export type Database = {
           uploaded_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           analysis_status?: string | null
           analyzed_at?: string | null
@@ -160,6 +164,7 @@ export type Database = {
           title: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string | null
@@ -213,6 +218,7 @@ export type Database = {
           shift_template_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -250,6 +256,7 @@ export type Database = {
           start_time: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           color?: string | null
@@ -284,6 +291,7 @@ export type Database = {
           payload: Json | null
           subscription_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           event_type?: string | null
@@ -323,6 +331,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           current_period_end?: string | null
@@ -368,6 +377,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           confidence?: number | null
           created_at?: string | null
@@ -425,6 +435,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
