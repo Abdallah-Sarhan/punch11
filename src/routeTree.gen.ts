@@ -28,7 +28,13 @@ import { Route as AuthenticatedUploadRouteImport } from './routes/_authenticated
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as AuthenticatedEditShiftShiftIdRouteImport } from './routes/_authenticated/edit-shift.$shiftId'
 import { Route as AuthenticatedReviewImageIdRouteImport } from './routes/_authenticated/review.$imageId'
+import { Route as ApiPublicScheduleImagesRouteImport } from './routes/api/public/schedule-images'
+import { Route as ApiPublicScheduleUploadsRouteImport } from './routes/api/public/schedule-uploads'
+import { Route as ApiPublicShiftsRouteImport } from './routes/api/public/shifts'
 import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicShiftsIdRouteImport } from './routes/api/public/shifts.$id'
+import { Route as ApiPublicScheduleImagesIdAnalysisRouteImport } from './routes/api/public/schedule-images.$id.analysis'
+import { Route as ApiPublicScheduleImagesIdConfirmRouteImport } from './routes/api/public/schedule-images.$id.confirm'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -129,11 +135,44 @@ const AuthenticatedReviewImageIdRoute =
     path: '/review/$imageId',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const ApiPublicScheduleImagesRoute = ApiPublicScheduleImagesRouteImport.update({
+  id: '/api/public/schedule-images',
+  path: '/api/public/schedule-images',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicScheduleUploadsRoute =
+  ApiPublicScheduleUploadsRouteImport.update({
+    id: '/api/public/schedule-uploads',
+    path: '/api/public/schedule-uploads',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicShiftsRoute = ApiPublicShiftsRouteImport.update({
+  id: '/api/public/shifts',
+  path: '/api/public/shifts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
   id: '/api/public/version',
   path: '/api/public/version',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicShiftsIdRoute = ApiPublicShiftsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicShiftsRoute,
+} as any)
+const ApiPublicScheduleImagesIdAnalysisRoute =
+  ApiPublicScheduleImagesIdAnalysisRouteImport.update({
+    id: '/$id/analysis',
+    path: '/$id/analysis',
+    getParentRoute: () => ApiPublicScheduleImagesRoute,
+  } as any)
+const ApiPublicScheduleImagesIdConfirmRoute =
+  ApiPublicScheduleImagesIdConfirmRouteImport.update({
+    id: '/$id/confirm',
+    path: '/$id/confirm',
+    getParentRoute: () => ApiPublicScheduleImagesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -154,7 +193,13 @@ export interface FileRoutesByFullPath {
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/edit-shift/$shiftId': typeof AuthenticatedEditShiftShiftIdRoute
   '/review/$imageId': typeof AuthenticatedReviewImageIdRoute
+  '/api/public/schedule-images': typeof ApiPublicScheduleImagesRouteWithChildren
+  '/api/public/schedule-uploads': typeof ApiPublicScheduleUploadsRoute
+  '/api/public/shifts': typeof ApiPublicShiftsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/shifts/$id': typeof ApiPublicShiftsIdRoute
+  '/api/public/schedule-images/$id/analysis': typeof ApiPublicScheduleImagesIdAnalysisRoute
+  '/api/public/schedule-images/$id/confirm': typeof ApiPublicScheduleImagesIdConfirmRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -175,7 +220,13 @@ export interface FileRoutesByTo {
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/edit-shift/$shiftId': typeof AuthenticatedEditShiftShiftIdRoute
   '/review/$imageId': typeof AuthenticatedReviewImageIdRoute
+  '/api/public/schedule-images': typeof ApiPublicScheduleImagesRouteWithChildren
+  '/api/public/schedule-uploads': typeof ApiPublicScheduleUploadsRoute
+  '/api/public/shifts': typeof ApiPublicShiftsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/shifts/$id': typeof ApiPublicShiftsIdRoute
+  '/api/public/schedule-images/$id/analysis': typeof ApiPublicScheduleImagesIdAnalysisRoute
+  '/api/public/schedule-images/$id/confirm': typeof ApiPublicScheduleImagesIdConfirmRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -198,7 +249,13 @@ export interface FileRoutesById {
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/_authenticated/edit-shift/$shiftId': typeof AuthenticatedEditShiftShiftIdRoute
   '/_authenticated/review/$imageId': typeof AuthenticatedReviewImageIdRoute
+  '/api/public/schedule-images': typeof ApiPublicScheduleImagesRouteWithChildren
+  '/api/public/schedule-uploads': typeof ApiPublicScheduleUploadsRoute
+  '/api/public/shifts': typeof ApiPublicShiftsRouteWithChildren
   '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/shifts/$id': typeof ApiPublicShiftsIdRoute
+  '/api/public/schedule-images/$id/analysis': typeof ApiPublicScheduleImagesIdAnalysisRoute
+  '/api/public/schedule-images/$id/confirm': typeof ApiPublicScheduleImagesIdConfirmRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -221,7 +278,13 @@ export interface FileRouteTypes {
     | '/.lovable/oauth/consent'
     | '/edit-shift/$shiftId'
     | '/review/$imageId'
+    | '/api/public/schedule-images'
+    | '/api/public/schedule-uploads'
+    | '/api/public/shifts'
     | '/api/public/version'
+    | '/api/public/shifts/$id'
+    | '/api/public/schedule-images/$id/analysis'
+    | '/api/public/schedule-images/$id/confirm'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -242,7 +305,13 @@ export interface FileRouteTypes {
     | '/.lovable/oauth/consent'
     | '/edit-shift/$shiftId'
     | '/review/$imageId'
+    | '/api/public/schedule-images'
+    | '/api/public/schedule-uploads'
+    | '/api/public/shifts'
     | '/api/public/version'
+    | '/api/public/shifts/$id'
+    | '/api/public/schedule-images/$id/analysis'
+    | '/api/public/schedule-images/$id/confirm'
   id:
     | '__root__'
     | '/'
@@ -264,7 +333,13 @@ export interface FileRouteTypes {
     | '/.lovable/oauth/consent'
     | '/_authenticated/edit-shift/$shiftId'
     | '/_authenticated/review/$imageId'
+    | '/api/public/schedule-images'
+    | '/api/public/schedule-uploads'
+    | '/api/public/shifts'
     | '/api/public/version'
+    | '/api/public/shifts/$id'
+    | '/api/public/schedule-images/$id/analysis'
+    | '/api/public/schedule-images/$id/confirm'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -277,6 +352,9 @@ export interface RootRouteChildren {
   VerifyEmailRoute: typeof VerifyEmailRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicScheduleImagesRoute: typeof ApiPublicScheduleImagesRouteWithChildren
+  ApiPublicScheduleUploadsRoute: typeof ApiPublicScheduleUploadsRoute
+  ApiPublicShiftsRoute: typeof ApiPublicShiftsRouteWithChildren
   ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
@@ -415,12 +493,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedReviewImageIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/api/public/schedule-images': {
+      id: '/api/public/schedule-images'
+      path: '/api/public/schedule-images'
+      fullPath: '/api/public/schedule-images'
+      preLoaderRoute: typeof ApiPublicScheduleImagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/schedule-uploads': {
+      id: '/api/public/schedule-uploads'
+      path: '/api/public/schedule-uploads'
+      fullPath: '/api/public/schedule-uploads'
+      preLoaderRoute: typeof ApiPublicScheduleUploadsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/shifts': {
+      id: '/api/public/shifts'
+      path: '/api/public/shifts'
+      fullPath: '/api/public/shifts'
+      preLoaderRoute: typeof ApiPublicShiftsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/version': {
       id: '/api/public/version'
       path: '/api/public/version'
       fullPath: '/api/public/version'
       preLoaderRoute: typeof ApiPublicVersionRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/api/public/shifts/$id': {
+      id: '/api/public/shifts/$id'
+      path: '/$id'
+      fullPath: '/api/public/shifts/$id'
+      preLoaderRoute: typeof ApiPublicShiftsIdRouteImport
+      parentRoute: typeof ApiPublicShiftsRoute
+    }
+    '/api/public/schedule-images/$id/analysis': {
+      id: '/api/public/schedule-images/$id/analysis'
+      path: '/$id/analysis'
+      fullPath: '/api/public/schedule-images/$id/analysis'
+      preLoaderRoute: typeof ApiPublicScheduleImagesIdAnalysisRouteImport
+      parentRoute: typeof ApiPublicScheduleImagesRoute
+    }
+    '/api/public/schedule-images/$id/confirm': {
+      id: '/api/public/schedule-images/$id/confirm'
+      path: '/$id/confirm'
+      fullPath: '/api/public/schedule-images/$id/confirm'
+      preLoaderRoute: typeof ApiPublicScheduleImagesIdConfirmRouteImport
+      parentRoute: typeof ApiPublicScheduleImagesRoute
     }
   }
 }
@@ -455,6 +575,36 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface ApiPublicScheduleImagesRouteChildren {
+  ApiPublicScheduleImagesIdAnalysisRoute: typeof ApiPublicScheduleImagesIdAnalysisRoute
+  ApiPublicScheduleImagesIdConfirmRoute: typeof ApiPublicScheduleImagesIdConfirmRoute
+}
+
+const ApiPublicScheduleImagesRouteChildren: ApiPublicScheduleImagesRouteChildren =
+  {
+    ApiPublicScheduleImagesIdAnalysisRoute:
+      ApiPublicScheduleImagesIdAnalysisRoute,
+    ApiPublicScheduleImagesIdConfirmRoute:
+      ApiPublicScheduleImagesIdConfirmRoute,
+  }
+
+const ApiPublicScheduleImagesRouteWithChildren =
+  ApiPublicScheduleImagesRoute._addFileChildren(
+    ApiPublicScheduleImagesRouteChildren,
+  )
+
+interface ApiPublicShiftsRouteChildren {
+  ApiPublicShiftsIdRoute: typeof ApiPublicShiftsIdRoute
+}
+
+const ApiPublicShiftsRouteChildren: ApiPublicShiftsRouteChildren = {
+  ApiPublicShiftsIdRoute: ApiPublicShiftsIdRoute,
+}
+
+const ApiPublicShiftsRouteWithChildren = ApiPublicShiftsRoute._addFileChildren(
+  ApiPublicShiftsRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -466,6 +616,9 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicScheduleImagesRoute: ApiPublicScheduleImagesRouteWithChildren,
+  ApiPublicScheduleUploadsRoute: ApiPublicScheduleUploadsRoute,
+  ApiPublicShiftsRoute: ApiPublicShiftsRouteWithChildren,
   ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
