@@ -215,6 +215,16 @@ npx expo start
 - The last 30 days of punches, with all, recorded, and not recorded filters.
 - Each punch shows whether it was confirmed or missed.
 
+### Roster import
+
+- Paste rows copied from a spreadsheet, read them on the phone, and pick your row; the app preselects the row matching your roster name.
+- Review all seven days, change any shift that was read wrong, then save the week to the planner in one step.
+
+### Work profile and privacy
+
+- Name, role, hospital, unit, roster name, staff number, country, and work time zone, with an option to follow the phone's time zone.
+- The profile screen also explains what the app keeps on the phone and what never leaves it, and offers erasing all of the app's data.
+
 ### My leave
 
 - Leave balances for annual, saved, and other leave.

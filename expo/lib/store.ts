@@ -23,6 +23,45 @@ import {
 
 export type Lang = "ar" | "en";
 
+/** Who the person is at work, and where their duty clock runs. Kept on the phone only. */
+export interface Profile {
+  name: string;
+  /** The job, for example a nurse. */
+  role: string;
+  hospital: string;
+  /** The ward or unit inside the hospital. */
+  unit: string;
+  /** The name printed on the duty roster, when it differs from `name`. */
+  rosterName: string;
+  staffNumber: string;
+  /** The country the duty schedule belongs to. */
+  country: string;
+  /** The IANA time zone of the hospital, when it differs from the phone's. */
+  timeZone: string;
+}
+
+/** The phone's own time zone, as the fallback for the work time zone. */
+function deviceTimeZone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch {
+    return "";
+  }
+}
+
+export function defaultProfile(): Profile {
+  return {
+    name: "",
+    role: "",
+    hospital: "",
+    unit: "",
+    rosterName: "",
+    staffNumber: "",
+    country: "",
+    timeZone: deviceTimeZone(),
+  };
+}
+
 interface Prefs {
   /** The two-minute countdown before a punch, on the lock screen and in the app. */
   countdowns: boolean;
@@ -46,6 +85,7 @@ interface State {
   /** Punches already confirmed or missed, newest first. */
   history: PunchEvent[];
   prefs: Prefs;
+  profile: Profile;
   /** When the person asked for a test alert to arrive. */
   testAt: number | null;
 }
@@ -64,6 +104,7 @@ const DEFAULTS: State = {
   leaveAllowance: 30,
   history: [],
   prefs: { countdowns: true, attendanceUrl: "" },
+  profile: defaultProfile(),
   testAt: null,
 };
 
@@ -110,6 +151,7 @@ AsyncStorage.getItem(KEY)
         leaveAllowance: typeof saved.leaveAllowance === "number" ? saved.leaveAllowance : 30,
         history: saved.history ?? [],
         prefs: { ...DEFAULTS.prefs, ...saved.prefs },
+        profile: { ...DEFAULTS.profile, ...saved.profile },
       });
       return;
     }
@@ -232,6 +274,16 @@ export const app = {
   },
   confirmPunch: (id: string) =>
     set({ history: state.history.map((e) => (e.id === id ? { ...e, status: "confirmed" } : e)) }),
+
+  // The person and their work time zone
+  setProfile: (patch: Partial<Profile>) => set({ profile: { ...state.profile, ...patch } }),
+
+  /** Throws away everything the person entered and starts from the defaults again. */
+  erase: () => {
+    AsyncStorage.removeItem(KEY).catch(() => {});
+    AsyncStorage.removeItem(LEGACY_KEY).catch(() => {});
+    set({ ...DEFAULTS, ready: true });
+  },
 
   // Settings
   setPref: (patch: Partial<Prefs>) => set({ prefs: { ...state.prefs, ...patch } }),

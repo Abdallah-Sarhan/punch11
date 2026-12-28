@@ -43,7 +43,7 @@ export default function AlertsScreen() {
   const clearance = useTabBarClearance();
   const toast = useToast();
   const { t, lang, dir } = useT();
-  const { templates, prefs, reminders, wake, plans } = useApp();
+  const { templates, prefs, reminders, wake, plans, profile } = useApp();
   const permission = useNotificationPermission();
 
   const test = async () => {
@@ -95,6 +95,15 @@ export default function AlertsScreen() {
           <Row label={t.reminders} detail={t.punchCount(reminders.length)} onPress={() => router.push("/reminders")} />
           <Row label={t.history} onPress={() => router.push("/history")} />
           <Row label={t.myLeave} onPress={() => router.push("/leave")} last />
+        </View>
+
+        <View className="mt-group rounded-card bg-card px-inset">
+          <Row
+            label={t.me}
+            detail={profile.name || profile.role || undefined}
+            onPress={() => router.push("/me")}
+            last
+          />
         </View>
 
         <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.attendanceApp}</T>
