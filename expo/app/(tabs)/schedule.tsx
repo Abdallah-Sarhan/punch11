@@ -7,7 +7,8 @@ import { ShiftRow } from "@/components/ShiftRow";
 import { TabActionFab } from "@/components/tab-action";
 import { useToast } from "@/components/ui/Toast";
 import { longDate, span, useT } from "@/lib/i18n";
-import { upcomingShifts, type Shift } from "@/lib/reminders";
+import { shiftLabel } from "@/lib/labels";
+import { dateKey, shiftsInRange, type PlannedShift } from "@/lib/plan";
 import { app, useApp } from "@/lib/store";
 import { tabAction } from "@/lib/tabs";
 import { useThemeColors } from "@/lib/theme";
@@ -17,31 +18,35 @@ export default function ScheduleScreen() {
   const insets = useSafeAreaInsets();
   const toast = useToast();
   const { t, lang, dir } = useT();
-  const { shifts } = useApp();
+  const { plans, templates } = useApp();
   const now = useNow("minute").getTime();
-  const upcoming = upcomingShifts(shifts, now);
 
-  const remove = (shift: Shift) => {
-    app.removeShift(shift.id);
-    toast.show({ message: t.deleted, action: { label: t.undo, onPress: () => app.restoreShifts([shift]) } });
+  const today = new Date(now);
+  today.setHours(0, 0, 0, 0);
+  const upcoming = shiftsInRange(plans, templates, today, 60).filter((s) => s.end > now);
+
+  const remove = (shift: PlannedShift) => {
+    const key = dateKey(shift.start);
+    const previous = plans[key];
+    app.setPlan(key, null);
+    toast.show({ message: t.deleted, action: { label: t.undo, onPress: () => app.setPlan(key, previous ?? null) } });
   };
 
   return (
     <View style={{ flex: 1, direction: dir, backgroundColor: c.background }}>
       {upcoming.length === 0 ? (
         <View style={{ flex: 1, paddingTop: insets.top }}>
-          <EmptyState title={t.emptyTitle} description={t.emptyBody} action={{ label: t.addShift, onPress: () => router.push("/add-shift") }} />
+          <EmptyState title={t.noPlan} description={t.noPlanBody} action={{ label: t.planWeek, onPress: () => router.push("/planner") }} />
         </View>
       ) : (
         <SwipeList
           data={upcoming}
-          keyExtractor={(s) => s.id}
+          keyExtractor={(s) => `${s.templateId}-${s.start}`}
           renderRow={(s) => <ShiftRow shift={s} />}
-          rowLabel={(s) => `${longDate(s.start, lang)}, ${t.kind[s.kind]}, ${span(s.start, s.end)}`}
+          rowLabel={(s) => `${longDate(s.start, lang)}, ${shiftLabel(s, templates, t.kind)}, ${span(s.start, s.end)}`}
           onDelete={remove}
           deleteLabel={t.del}
           screenTitle={t.tabs.schedule}
-          {...(upcoming.some((s) => s.sample) ? { footer: t.sampleNote } : {})}
         />
       )}
       <TabActionFab action={tabAction(t.addShift)} />

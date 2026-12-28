@@ -1,20 +1,41 @@
-import { Linking, Platform, ScrollView, View } from "react-native";
+import { router } from "expo-router";
+import { Linking, Platform, Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTabBarClearance } from "@/components/floating-tab-bar";
-import { SegmentedControl, Stepper, Toggle } from "@/components/native";
+import { SegmentedControl, Toggle } from "@/components/native";
 import { T } from "@/components/T";
 import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
 import { openToneSettings } from "@/lib/alerts";
-import { useT } from "@/lib/i18n";
+import { clock, weekday, useT } from "@/lib/i18n";
 import { readable } from "@/lib/layout";
 import { useNotificationPermission } from "@/lib/os/notifications";
-import { RULE_ORDER } from "@/lib/reminders";
+import { PUNCH_ORDER, nextWakeUp } from "@/lib/plan";
 import { app, useApp, type Lang } from "@/lib/store";
 import { hairline, useThemeColors } from "@/lib/theme";
 
 const onPhone = Platform.OS === "ios" || Platform.OS === "android";
+
+function Row({ label, detail, onPress, last }: { label: string; detail?: string; onPress?: () => void; last?: boolean }) {
+  const c = useThemeColors();
+  const { dir } = useT();
+  return (
+    <Pressable
+      accessibilityRole="button"
+      onPress={onPress}
+      className="min-h-[56px] flex-row items-center gap-item active:opacity-60"
+      style={{ borderTopWidth: last ? 0 : hairline, borderColor: c.border }}
+    >
+      <View className="flex-1">
+        <T>{label}</T>
+        {detail ? <T className="text-[15px] text-muted-foreground">{detail}</T> : null}
+      </View>
+      {onPress ? <T className="text-[17px] text-muted-foreground">{dir === "rtl" ? "‹" : "›"}</T> : null}
+    </Pressable>
+  );
+}
 
 export default function AlertsScreen() {
   const c = useThemeColors();
@@ -22,9 +43,8 @@ export default function AlertsScreen() {
   const clearance = useTabBarClearance();
   const toast = useToast();
   const { t, lang, dir } = useT();
-  const { rules } = useApp();
+  const { templates, prefs, reminders, wake, plans } = useApp();
   const permission = useNotificationPermission();
-  const line = { borderTopWidth: hairline, borderColor: c.border };
 
   const test = async () => {
     const allowed = permission.allowed || (await permission.ask());
@@ -38,6 +58,8 @@ export default function AlertsScreen() {
 
   const top = Platform.OS === "ios" ? 12 : insets.top + 20;
   const bottom = Platform.OS === "web" ? clearance : 0;
+  const punches = templates.reduce((n, template) => n + PUNCH_ORDER.filter((id) => template.punches[id].enabled).length, 0);
+  const next = nextWakeUp(Date.now(), plans, templates, wake);
 
   return (
     <View style={{ flex: 1, direction: dir, backgroundColor: c.background }}>
@@ -58,31 +80,34 @@ export default function AlertsScreen() {
           </View>
         ) : null}
 
-        <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.when}</T>
+        <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.alertsSetup}</T>
         <View className="rounded-card bg-card px-inset">
-          {RULE_ORDER.map((id, i) => (
-            <View key={id} className="py-stack" style={i ? line : undefined}>
-              <Toggle
-                label={t.rule[id]}
-                detail={t.ruleDetail(id, rules[id].offset)}
-                value={rules[id].enabled}
-                onChange={(enabled) => app.setRule(id, { enabled })}
-              />
-            </View>
-          ))}
+          <Row label={t.shiftAttendanceSetup} detail={t.punchCount(punches)} onPress={() => router.push("/shift-times")} />
+          <Row label={t.wakeAlarms} detail={next ? `${weekday(next, lang)} ${clock(next)}` : t.noWakeUp} onPress={() => router.push("/wake-alarms")} />
+          <View className="min-h-[56px] justify-center">
+            <Toggle
+              label={t.countdowns}
+              detail={t.countdownsBody}
+              value={prefs.countdowns}
+              onChange={(countdowns) => app.setPref({ countdowns })}
+            />
+          </View>
+          <Row label={t.reminders} detail={t.punchCount(reminders.length)} onPress={() => router.push("/reminders")} />
+          <Row label={t.history} onPress={() => router.push("/history")} />
+          <Row label={t.myLeave} onPress={() => router.push("/leave")} last />
         </View>
 
-        <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.timing}</T>
-        <View className="rounded-card bg-card px-inset">
-          <View className="py-item">
-            <Stepper label={t.offsetLabel.reminder} value={rules.reminder.offset} min={10} max={120} step={5} format={t.minutes} onChange={(offset) => app.setRule("reminder", { offset })} />
-          </View>
-          <View className="py-item" style={line}>
-            <Stepper label={t.offsetLabel.punchIn} value={rules.punchIn.offset} min={0} max={30} step={5} format={t.minutes} onChange={(offset) => app.setRule("punchIn", { offset })} />
-          </View>
-          <View className="py-item" style={line}>
-            <Stepper label={t.offsetLabel.punchOut} value={rules.punchOut.offset} min={0} max={30} step={5} format={t.minutes} onChange={(offset) => app.setRule("punchOut", { offset })} />
-          </View>
+        <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.attendanceApp}</T>
+        <View className="gap-item rounded-card bg-card p-inset">
+          <T className="text-[15px] text-muted-foreground">{t.attendanceBody}</T>
+          <Input
+            defaultValue={prefs.attendanceUrl}
+            placeholder="https://"
+            autoCapitalize="none"
+            keyboardType="url"
+            accessibilityLabel={t.attendanceApp}
+            onEndEditing={(event) => app.setPref({ attendanceUrl: event.nativeEvent.text.trim() })}
+          />
         </View>
 
         <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.tone}</T>

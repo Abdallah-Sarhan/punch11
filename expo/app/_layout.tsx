@@ -98,6 +98,15 @@ export default function RootLayout() {
                   >
                     <Stack.Screen name="(tabs)" />
                     <Stack.Screen name="add-shift" options={{ presentation: "modal", headerShown: true, title: t.addShift }} />
+                    <Stack.Screen name="planner" options={{ headerShown: true, title: t.planner }} />
+                    <Stack.Screen name="shift-times/index" options={{ headerShown: true, title: t.shiftTimes }} />
+                    <Stack.Screen name="shift-times/[id]" options={{ headerShown: true, title: t.shiftTimes }} />
+                    <Stack.Screen name="wake-alarms" options={{ headerShown: true, title: t.wakeAlarms }} />
+                    <Stack.Screen name="reminders" options={{ headerShown: true, title: t.reminders }} />
+                    <Stack.Screen name="reminder" options={{ presentation: "modal", headerShown: true, title: t.addReminder }} />
+                    <Stack.Screen name="history" options={{ headerShown: true, title: t.history }} />
+                    <Stack.Screen name="leave" options={{ headerShown: true, title: t.myLeave }} />
+                    <Stack.Screen name="punch" options={{ presentation: "fullScreenModal", headerShown: false }} />
                   </Stack>
                 </ExpandHost>
                 <ToastHost />

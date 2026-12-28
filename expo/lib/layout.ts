@@ -1,4 +1,4 @@
-import { useWindowDimensions, type ViewStyle } from "react-native";
+import { useWindowDimensions, type TextStyle, type ViewStyle } from "react-native";
 
 import { space } from "./theme";
 
@@ -11,6 +11,12 @@ export const READABLE_WIDTH = 640;
  * outside it and run edge to edge.
  */
 export const readable: ViewStyle = { width: "100%", maxWidth: READABLE_WIDTH, alignSelf: "center" };
+
+/**
+ * Times and spans read left to right even in Arabic, so "07:00 – 14:00" never flips to "14:00 – 07:00".
+ * Spread into a text style beside the tabular figures.
+ */
+export const numeric: TextStyle = { direction: "ltr", writingDirection: "ltr" };
 
 /**
  * How many columns of at least `minWidth` fit the window, for grids that should grow on wide screens
