@@ -168,3 +168,57 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Phone app (`expo/`)
+
+The `expo/` folder is the installable Android and iPhone app. It reads and writes only on the phone — no table, column, storage bucket or RLS policy is created or changed — and it speaks Arabic (RTL) and English.
+
+```sh
+cd expo
+npm i
+npx expo start
+```
+
+### Week planner
+
+- Plan any day from the planner: pick a shift, set that day's start and end, or mark it off, sleeping day or leave.
+- The Today screen shows a 14-day strip so the next working day is always one glance away.
+- Custom shifts you create are saved and can be reused on any other day.
+- The plan is the single source of truth for everything else in the app: punch alerts, the countdown and wake-up alarms all follow it.
+
+### Saved shift times
+
+- Morning, evening, night, on call, custom, day off, sleeping day and leave come ready to use.
+- Each working shift has editable start and end hours, so a 07:00–14:00 morning can become 08:00–15:00 once and stay that way.
+- Every punch carries its own alert style: an alarm, a silent notification, or off.
+- Any shift can be reset to its default hours and alerts.
+
+### Punch alerts and the countdown
+
+- Four punches per shift: punch in, mid-shift, punch out, and extra time thirty minutes after the end.
+- Punch alerts are scheduled ahead of time, so they ring even when the app is closed.
+- The countdown opens two minutes before a punch and stays for five minutes of red overdue after it.
+- The countdown screen offers opening your attendance app, "I punched", snooze five minutes, and stop. Marking a punch records it in the history.
+
+### Wake-up alarms
+
+- A wake-up alarm follows the shift and skips days off, ringing a chosen number of minutes before the shift starts.
+- Custom alarms ring at a time you set, every day.
+
+### Everyday reminders
+
+- Title, optional note, time, and repeat: once, daily, every other day, weekly, or monthly.
+- A reminder can ring as an alarm instead of a quiet notification.
+
+### Punch history
+
+- The last 30 days of punches, with all, recorded, and not recorded filters.
+- Each punch shows whether it was confirmed or missed.
+
+### My leave
+
+- Leave balances for annual, saved, and other leave.
+- Add a leave period with a date range and a leave type; the number of days is counted from the dates.
+- Reminders before the leave starts and before returning to work.
+
+The phone app currently keeps its data on the device. Signing in with the existing account and reading real shifts through `src/routes/api/public/` are tracked in [roadmap.md](roadmap.md).
