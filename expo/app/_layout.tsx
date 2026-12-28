@@ -101,6 +101,7 @@ export default function RootLayout() {
                     <Stack.Screen name="planner" options={{ headerShown: true, title: t.planner }} />
                     <Stack.Screen name="roster" options={{ headerShown: true, title: t.importRoster }} />
                     <Stack.Screen name="me" options={{ headerShown: true, title: t.me }} />
+                    <Stack.Screen name="backup" options={{ headerShown: true, title: t.backup }} />
                     <Stack.Screen name="shift-times/index" options={{ headerShown: true, title: t.shiftTimes }} />
                     <Stack.Screen name="shift-times/[id]" options={{ headerShown: true, title: t.shiftTimes }} />
                     <Stack.Screen name="wake-alarms" options={{ headerShown: true, title: t.wakeAlarms }} />

@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import type { BackupKey } from "./backup";
 import { useSyncExternalStore } from "react";
 
 import {
@@ -277,6 +278,11 @@ export const app = {
 
   // The person and their work time zone
   setProfile: (patch: Partial<Profile>) => set({ profile: { ...state.profile, ...patch } }),
+
+  /** Puts back a backup read from text, replacing what is on the phone now. */
+  restore: (data: Partial<Record<BackupKey, unknown>>) => {
+    set({ ...DEFAULTS, ...(data as Partial<State>), ready: true });
+  },
 
   /** Throws away everything the person entered and starts from the defaults again. */
   erase: () => {

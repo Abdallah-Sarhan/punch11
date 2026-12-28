@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -122,6 +123,18 @@ export default function MeScreen() {
           <T className="py-stack text-[13px] text-muted-foreground" style={line}>
             {t.permissionsChange}
           </T>
+        </View>
+
+        <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.backup}</T>
+        <View className="gap-item rounded-card bg-card p-inset">
+          <T className="text-[15px] text-muted-foreground">{t.backupBody}</T>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push("/backup")}
+            className="min-h-[44px] justify-center active:opacity-60"
+          >
+            <T className="text-[15px] font-semibold text-primary">{t.backup}</T>
+          </Pressable>
         </View>
 
         <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.eraseData}</T>

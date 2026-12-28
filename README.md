@@ -220,6 +220,11 @@ npx expo start
 - Paste rows copied from a spreadsheet, read them on the phone, and pick your row; the app preselects the row matching your roster name.
 - Review all seven days, change any shift that was read wrong, then save the week to the planner in one step.
 
+### Backup
+
+- The backup screen writes everything the phone saved as one block of text you can keep.
+- Pasting that text back restores it, after the app checks it is a Shiftly backup and shows how many days, shifts, reminders and leave periods it holds.
+
 ### Work profile and privacy
 
 - Name, role, hospital, unit, roster name, staff number, country, and work time zone, with an option to follow the phone's time zone.
