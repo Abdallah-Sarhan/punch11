@@ -217,6 +217,7 @@ npx expo start
 
 ### Roster import
 
+- Photograph your shift schedule, choose a photo from your library, or pick a PDF to extract shifts through the Shiftly backend API (`src/routes/api/public/schedule-*`), then pick your row, review every day and save the week to the planner (and sync to your account when signed in).
 - Paste rows copied from a spreadsheet, read them on the phone, and pick your row; the app preselects the row matching your roster name.
 - Review all seven days, change any shift that was read wrong, then save the week to the planner in one step.
 

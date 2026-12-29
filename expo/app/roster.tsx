@@ -4,6 +4,7 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { T } from "@/components/T";
+import { Button } from "@/components/ui/Button";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
@@ -94,6 +95,12 @@ export default function RosterScreen() {
         contentContainerStyle={[readable, { padding: 20, paddingBottom: insets.bottom + 32 }]}
       >
         <T className="text-[15px] text-muted-foreground">{t.rosterBody}</T>
+
+        <View className="mt-stack">
+          <Button variant="tinted" onPress={() => router.push("/scan-roster")}>
+            {t.scanOrScanPhoto}
+          </Button>
+        </View>
 
         <View className="mt-group gap-item rounded-card bg-card p-inset">
           <T className="text-[13px] text-muted-foreground">{t.rosterPaste}</T>

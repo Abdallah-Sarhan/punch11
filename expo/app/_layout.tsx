@@ -99,6 +99,7 @@ export default function RootLayout() {
                     <Stack.Screen name="(tabs)" />
                     <Stack.Screen name="add-shift" options={{ presentation: "modal", headerShown: true, title: t.addShift }} />
                     <Stack.Screen name="planner" options={{ headerShown: true, title: t.planner }} />
+                    <Stack.Screen name="scan-roster" options={{ headerShown: true, title: t.scanRoster }} />
                     <Stack.Screen name="roster" options={{ headerShown: true, title: t.importRoster }} />
                     <Stack.Screen name="me" options={{ headerShown: true, title: t.me }} />
                     <Stack.Screen name="backup" options={{ headerShown: true, title: t.backup }} />

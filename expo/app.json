@@ -29,7 +29,14 @@
       "expo-web-browser",
       "expo-image",
       "expo-font",
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "يستخدم Shiftly الكاميرا لتصوير جدول الشفتات واستخراج مواعيدك. / Shiftly uses the camera to photograph your shift schedule and extract your shifts.",
+          "photosPermission": "يسمح لك Shiftly باختيار صورة جدول الشفتات لاستخراج مواعيدك. / Shiftly lets you pick a photo of your shift schedule to extract your shifts."
+        }
+      ]
     ],
     "android": {
       "package": "app.schedulepal.dp7vxz"
