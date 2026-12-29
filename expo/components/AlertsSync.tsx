@@ -7,10 +7,10 @@ import { shiftLabel } from "@/lib/labels";
 import type { Planned } from "@/lib/os/notifications";
 import {
   DAY,
+  allShiftsInRange,
   dateKey,
   punchTimes,
   reminderNext,
-  shiftsInRange,
   wakeUpFor,
   type PunchId,
 } from "@/lib/plan";
@@ -27,20 +27,20 @@ type Scheduled =
 
 /** Keeps the phone's pending alerts equal to the planner: punches, wake-ups and reminders. Mounted once, in the root layout. */
 export function AlertsSync() {
-  const { plans, templates, reminders, wake, testAt } = useApp();
+  const { plans, extraPlans, templates, reminders, wake, testAt } = useApp();
   const { t } = useT();
 
   const list = useMemo(() => {
     const now = Date.now();
     const today = new Date(now);
     today.setHours(0, 0, 0, 0);
-    const shifts = shiftsInRange(plans, templates, today, AHEAD);
+    const shifts = allShiftsInRange(plans, extraPlans, templates, today, AHEAD);
 
     const punches: Planned<typeof PUNCH_KIND>[] = shifts.flatMap((shift) =>
       punchTimes(shift)
         .filter((punch) => punch.at > now)
         .map((punch) => ({
-          id: `p:${dateKey(shift.start)}:${shift.templateId}:${punch.id}`,
+          id: `${shift.extra ? "e" : "p"}:${dateKey(shift.start)}:${shift.templateId}:${punch.id}`,
           kind: PUNCH_KIND,
           title: `${t.punch[punch.id]} · ${clock(punch.at)}`,
           body: `${shiftLabel(shift, templates, t.kind)} ${span(shift.start, shift.end)}`,
@@ -87,7 +87,7 @@ export function AlertsSync() {
 
     if (testAt) all.push({ id: "test", kind: PUNCH_KIND, title: t.testTitle, body: t.testBody, at: new Date(testAt) } as Scheduled);
     return all;
-  }, [plans, templates, reminders, wake, testAt, t]);
+  }, [plans, extraPlans, templates, reminders, wake, testAt, t]);
 
   alerts.useSchedule(list);
 
@@ -101,6 +101,6 @@ export function AlertsSync() {
     app.logPunch({ punch, at, templateId, status: "confirmed" });
   });
 
-  const hasShifts = Object.keys(plans).length > 0;
+  const hasShifts = Object.keys(plans).length > 0 || Object.keys(extraPlans).length > 0;
   return <NotificationPrimer when={hasShifts} symbol="bell.badge" title={t.primerTitle} body={t.primerBody} />;
 }

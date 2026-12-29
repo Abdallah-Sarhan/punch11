@@ -15,12 +15,12 @@ import { shiftLabel, templateLabel } from "@/lib/labels";
 import { numeric, readable } from "@/lib/layout";
 import {
   MINUTE,
+  allShiftsInRange,
   countdownNow,
   dateKey,
   plannedShift,
   punchTimes,
   remindersToday,
-  shiftsInRange,
 } from "@/lib/plan";
 import { useApp } from "@/lib/store";
 import { tabAction } from "@/lib/tabs";
@@ -34,12 +34,12 @@ export default function TodayScreen() {
   const clearance = useTabBarClearance();
   const focused = useIsFocused();
   const { t, lang, dir } = useT();
-  const { plans, templates, reminders, prefs } = useApp();
+  const { plans, extraPlans, templates, reminders, prefs } = useApp();
   const now = useNow("minute").getTime();
 
   const today = new Date(now);
   today.setHours(0, 0, 0, 0);
-  const shifts = shiftsInRange(plans, templates, today, 14);
+  const shifts = allShiftsInRange(plans, extraPlans, templates, today, 14);
   const next = shifts.find((s) => s.end > now);
   const running = next && next.start <= now ? next : null;
   const left = next ? Math.max(1, Math.round(((running ? next.end : next.start) - now) / MINUTE)) : 0;

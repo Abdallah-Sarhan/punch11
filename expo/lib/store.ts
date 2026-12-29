@@ -78,6 +78,8 @@ interface State {
   templates: ShiftTemplate[];
   /** One entry per planned day. */
   plans: DayPlans;
+  /** Optional second (extra) shift on the same day. */
+  extraPlans: DayPlans;
   wake: WakeSettings;
   reminders: Reminder[];
   leaves: Leave[];
@@ -99,6 +101,7 @@ const DEFAULTS: State = {
   lang: "ar",
   templates: builtinTemplates(),
   plans: {},
+  extraPlans: {},
   wake: DEFAULT_WAKE,
   reminders: [],
   leaves: [],
@@ -146,6 +149,7 @@ AsyncStorage.getItem(KEY)
         lang: saved.lang === "en" ? "en" : "ar",
         templates: Array.isArray(saved.templates) && saved.templates.length ? saved.templates : builtinTemplates(),
         plans: saved.plans ?? {},
+        extraPlans: saved.extraPlans ?? {},
         wake: { ...DEFAULT_WAKE, ...saved.wake },
         reminders: saved.reminders ?? [],
         leaves: saved.leaves ?? [],
@@ -198,6 +202,14 @@ export const app = {
     else delete plans[key];
     set({ plans });
   },
+  /** Adds, edits, or removes a second (extra/over) shift on the same day. */
+  setExtraPlan: (day: Date | string, plan: DayPlan | null) => {
+    const key = typeof day === "string" ? day : dateKey(day);
+    const extraPlans = { ...state.extraPlans };
+    if (plan) extraPlans[key] = plan;
+    else delete extraPlans[key];
+    set({ extraPlans });
+  },
 
   // Saved shift times
   addTemplate: (input: { name: string; kind: ShiftKind; start: number; end: number }): string => {
@@ -243,7 +255,11 @@ export const app = {
     for (const [key, plan] of Object.entries(state.plans)) {
       if (plan.templateId !== id) plans[key] = plan;
     }
-    set({ templates: state.templates.filter((t) => t.id !== id), plans });
+    const extraPlans: DayPlans = {};
+    for (const [key, plan] of Object.entries(state.extraPlans)) {
+      if (plan.templateId !== id) extraPlans[key] = plan;
+    }
+    set({ templates: state.templates.filter((t) => t.id !== id), plans, extraPlans });
   },
 
   // Wake-up alarms

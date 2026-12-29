@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { DateField } from "@/components/native";
+import { DateField, Toggle } from "@/components/native";
 import { T } from "@/components/T";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { useToast } from "@/components/ui/Toast";
@@ -34,6 +34,7 @@ export default function AddShiftScreen() {
   const [picked, setPicked] = useState<ShiftTemplate | null>(() => templates.find((x) => x.id === plans[dateKey(new Date())]?.templateId) ?? templates[0] ?? null);
   const [start, setStart] = useState(() => clockAt(picked?.start ?? 420));
   const [end, setEnd] = useState(() => clockAt(picked?.end ?? 840));
+  const [asExtra, setAsExtra] = useState(false);
   const line = { borderTopWidth: hairline, borderColor: c.border };
 
   const pick = (template: ShiftTemplate) => {
@@ -48,7 +49,11 @@ export default function AddShiftScreen() {
   const save = () => {
     if (!picked) return;
     const usesDefaultHours = minutesOf(start) === picked.start && minutesOf(end) === picked.end;
-    app.setPlan(day, usesDefaultHours ? { templateId: picked.id } : { templateId: picked.id, start: minutesOf(start), end: minutesOf(end) });
+    const nextPlan: DayPlan = usesDefaultHours
+      ? { templateId: picked.id }
+      : { templateId: picked.id, start: minutesOf(start), end: minutesOf(end) };
+    if (asExtra && isWorkingKind(picked.kind)) app.setExtraPlan(day, nextPlan);
+    else app.setPlan(day, nextPlan);
     success();
     router.back();
     toast.show({ message: t.saved });
@@ -96,6 +101,11 @@ export default function AddShiftScreen() {
           <View className="py-stack" style={line}>
             <DateField label={t.end} value={end} onChange={setEnd} mode="time" />
           </View>
+          {picked && isWorkingKind(picked.kind) ? (
+            <View className="py-stack" style={line}>
+              <Toggle label={t.secondShift} value={asExtra} onChange={setAsExtra} />
+            </View>
+          ) : null}
         </View>
 
         {preview ? (
