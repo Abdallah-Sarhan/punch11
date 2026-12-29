@@ -167,6 +167,7 @@ export default function PlannerScreen() {
         </View>
 
         <View className="mt-group gap-stack">
+          <GlassButton label={t.scanRoster} onPress={() => router.push("/scan-roster")} prominent fullWidth tint={c.action} />
           <GlassButton label={t.importRoster} onPress={() => router.push("/roster")} fullWidth />
           <GlassButton label={t.shiftTimes} onPress={() => router.push("/shift-times")} fullWidth />
         </View>

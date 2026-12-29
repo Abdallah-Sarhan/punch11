@@ -93,9 +93,21 @@ export default function TodayScreen() {
                 <T className="mt-stack" style={{ color: c.heroMuted }}>
                   {t.noNextBody}
                 </T>
-                <Button className="mt-inset self-start" onPress={() => router.push("/planner")}>
-                  {t.planWeek}
-                </Button>
+                <View className="mt-inset flex-row flex-wrap gap-stack">
+                  <Button onPress={() => router.push("/planner")}>
+                    {t.planWeek}
+                  </Button>
+                  <Pressable
+                    accessibilityRole="button"
+                    onPress={() => router.push("/scan-roster")}
+                    className="min-h-[44px] items-center justify-center rounded-control px-4 py-3 active:opacity-75"
+                    style={{ backgroundColor: "rgba(255,255,255,0.16)" }}
+                  >
+                    <T className="font-semibold" style={{ color: c.heroForeground }}>
+                      {t.scanRoster}
+                    </T>
+                  </Pressable>
+                </View>
               </>
             )}
           </View>

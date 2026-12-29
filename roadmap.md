@@ -15,6 +15,7 @@
 - [x] My leave: balances, leave periods and add leave with days counted from the dates, plus before-leave and return-to-work reminders.
 - [ ] Sign in with the existing Shiftly account inside the phone app (waits on the phone's generated Supabase client, which appears at the start of the next run; then install expo-backend-api + supabase-auth-expo).
 - [ ] Show and edit the account's real shifts and reminder rules in the phone app through `src/routes/api/public/` operations, replacing the phone-only shifts.
+- [x] Roster photo scan screen (`expo/app/scan-roster.tsx`): capture with camera, pick a photo or PDF, upload and extract shifts through `src/routes/api/public/schedule-*`, match your row, review/edit each day and save to the planner.
 - [ ] Roster photo scan with on-device text recognition (the reference app uses Google ML Kit, which is a native module the Expo app does not include yet).
 - [ ] Excel backup and roster sheets (`.xlsx`) as an import and export format, which needs a spreadsheet module.
 - [ ] Team roster: the whole team's week from one photo, with row by row review.

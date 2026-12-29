@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { EmptyState, SwipeList, useNow } from "@/components/native";
 import { ShiftRow } from "@/components/ShiftRow";
 import { TabActionFab } from "@/components/tab-action";
+import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 import { longDate, span, useT } from "@/lib/i18n";
 import { shiftLabel } from "@/lib/labels";
@@ -35,8 +36,13 @@ export default function ScheduleScreen() {
   return (
     <View style={{ flex: 1, direction: dir, backgroundColor: c.background }}>
       {upcoming.length === 0 ? (
-        <View style={{ flex: 1, paddingTop: insets.top }}>
+        <View style={{ flex: 1, paddingTop: insets.top, paddingBottom: 96 }}>
           <EmptyState title={t.noPlan} description={t.noPlanBody} action={{ label: t.planWeek, onPress: () => router.push("/planner") }} />
+          <View className="px-margin pb-group">
+            <Button variant="tinted" onPress={() => router.push("/scan-roster")}>
+              {t.scanRoster}
+            </Button>
+          </View>
         </View>
       ) : (
         <SwipeList
