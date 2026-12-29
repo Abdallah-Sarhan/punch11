@@ -8,6 +8,7 @@ export const BACKUP_KEYS = [
   "lang",
   "templates",
   "plans",
+  "extraPlans",
   "wake",
   "reminders",
   "leaves",
@@ -45,8 +46,12 @@ function countOf(value: unknown): number {
 
 function countsOf(data: Partial<Record<BackupKey, unknown>>): BackupCounts {
   const planned = data.plans;
+  const extra = data.extraPlans;
+  const days = new Set<string>();
+  if (isObject(planned)) for (const key of Object.keys(planned)) days.add(key);
+  if (isObject(extra)) for (const key of Object.keys(extra)) days.add(key);
   return {
-    days: isObject(planned) ? Object.keys(planned).length : countOf(planned),
+    days: days.size,
     shifts: countOf(data.templates),
     reminders: countOf(data.reminders),
     leaves: countOf(data.leaves),
@@ -92,7 +97,7 @@ export function readBackup(text: string): BackupResult {
       if (value === "ar" || value === "en") data[key] = value;
       continue;
     }
-    if (key === "plans" || key === "wake" || key === "prefs" || key === "profile") {
+    if (key === "plans" || key === "extraPlans" || key === "wake" || key === "prefs" || key === "profile") {
       if (isObject(value)) data[key] = value;
       continue;
     }

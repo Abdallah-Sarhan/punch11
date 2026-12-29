@@ -4,14 +4,74 @@ import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { T } from "@/components/T";
+import { Button } from "@/components/ui/Button";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
+import { isSupabaseConfigured, signInWithGoogle } from "@/lib/google-auth";
 import { success, tick } from "@/lib/haptics";
 import { useT } from "@/lib/i18n";
 import { readable } from "@/lib/layout";
 import { app, defaultProfile, useApp, type Profile } from "@/lib/store";
+import { signOut, useSession } from "@/lib/supabase-auth";
 import { hairline, useThemeColors } from "@/lib/theme";
+
+function SignedInAccountCard() {
+  const c = useThemeColors();
+  const toast = useToast();
+  const { t } = useT();
+  const { session } = useSession();
+  const [busy, setBusy] = useState(false);
+
+  const google = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await signInWithGoogle();
+    } catch {
+      toast.show({ message: t.googleSignInError });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const logout = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await signOut();
+      tick();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <View className="gap-item rounded-card bg-card p-inset">
+      {session?.user?.email ? (
+        <>
+          <T className="font-semibold">{t.signedInAs(session.user.email)}</T>
+          <Button variant="tinted" disabled={busy} onPress={logout}>
+            {t.signOutBtn}
+          </Button>
+        </>
+      ) : (
+        <>
+          <T className="font-semibold">{t.guestModeTitle}</T>
+          <T className="text-[15px] text-muted-foreground">{t.guestModeBody}</T>
+          <Button disabled={busy} onPress={google}>
+            {t.continueWithGoogle}
+          </Button>
+        </>
+      )}
+      {!session ? (
+        <T className="text-[13px]" style={{ color: c.mutedForeground }}>
+          {t.privacyBody}
+        </T>
+      ) : null}
+    </View>
+  );
+}
 
 /** Me: who the person is at work, the time zone their duty clock runs in, and what stays on the phone. */
 export default function MeScreen() {
@@ -72,6 +132,16 @@ export default function MeScreen() {
         contentContainerStyle={[readable, { padding: 20, paddingBottom: insets.bottom + 32 }]}
       >
         <T className="text-[15px] text-muted-foreground">{t.meBody}</T>
+
+        <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.accountSection}</T>
+        {isSupabaseConfigured() ? (
+          <SignedInAccountCard />
+        ) : (
+          <View className="gap-item rounded-card bg-card p-inset">
+            <T className="font-semibold">{t.guestModeTitle}</T>
+            <T className="text-[15px] text-muted-foreground">{t.googleSignInUnavailable}</T>
+          </View>
+        )}
 
         <T className="mb-stack mt-group text-[13px] text-muted-foreground">{t.profileSection}</T>
         <View className="gap-item rounded-card bg-card p-inset">

@@ -137,6 +137,8 @@ export interface PlannedShift {
   start: number;
   end: number;
   punches: Punches;
+  /** True when this is a second (extra/over) shift added on the same day. */
+  extra?: boolean;
 }
 
 /** The shift a plan puts on `day`, or null when the day has no plan or marks a day off. */
@@ -144,6 +146,7 @@ export function plannedShift(
   plan: DayPlan | undefined,
   templates: readonly ShiftTemplate[],
   day: Date,
+  extra = false,
 ): PlannedShift | null {
   if (!plan) return null;
   const template = templates.find((t) => t.id === plan.templateId);
@@ -161,6 +164,7 @@ export function plannedShift(
     start: s.getTime(),
     end: e.getTime(),
     punches: template.punches,
+    ...(extra ? { extra: true } : null),
   };
 }
 
@@ -179,6 +183,29 @@ export function shiftsInRange(
     day.setDate(day.getDate() + i);
     const shift = plannedShift(plans[dateKey(day)], templates, day);
     if (shift) out.push(shift);
+  }
+  return out.sort((a, b) => a.start - b.start);
+}
+
+/** Primary and optional second (extra) shifts in the `days` days from `from`, soonest first. */
+export function allShiftsInRange(
+  plans: DayPlans,
+  extraPlans: DayPlans,
+  templates: readonly ShiftTemplate[],
+  from: Date,
+  days: number,
+): PlannedShift[] {
+  const start = new Date(from);
+  start.setHours(0, 0, 0, 0);
+  const out: PlannedShift[] = [];
+  for (let i = 0; i < days; i++) {
+    const day = new Date(start);
+    day.setDate(day.getDate() + i);
+    const key = dateKey(day);
+    const first = plannedShift(plans[key], templates, day, false);
+    if (first) out.push(first);
+    const second = plannedShift(extraPlans[key], templates, day, true);
+    if (second) out.push(second);
   }
   return out.sort((a, b) => a.start - b.start);
 }
@@ -459,6 +486,48 @@ export function punchHistory(
   return events
     .filter((e) => e.at >= since && (filter === "all" || e.status === filter))
     .sort((a, b) => b.at - a.at);
+}
+
+// ---- Rest-day & leave checks --------------------------------------------
+
+export interface RestGapWarning {
+  /** End time of the earlier shift and start time of the next shift (epoch ms). */
+  previousEnd: number;
+  nextStart: number;
+  /** Whole hours of rest between shifts (rounded down). Negative when shifts overlap. */
+  hours: number;
+  dateKey: string;
+}
+
+/** Checks consecutive working shifts for short rest (< minRestHours, default 11h) or overlap. */
+export function restGapWarnings(
+  shifts: readonly PlannedShift[],
+  minRestHours = 11,
+): RestGapWarning[] {
+  const sorted = [...shifts].sort((a, b) => a.start - b.start);
+  const warnings: RestGapWarning[] = [];
+  for (let i = 1; i < sorted.length; i++) {
+    const prev = sorted[i - 1];
+    const next = sorted[i];
+    const gapHours = (next.start - prev.end) / (60 * MINUTE);
+    if (gapHours < minRestHours) {
+      warnings.push({
+        previousEnd: prev.end,
+        nextStart: next.start,
+        hours: Math.floor(gapHours),
+        dateKey: dateKey(next.start),
+      });
+    }
+  }
+  return warnings;
+}
+
+/** Working shifts that fall on a recorded leave day. */
+export function leaveConflicts(
+  shifts: readonly PlannedShift[],
+  leaves: readonly Leave[],
+): PlannedShift[] {
+  return shifts.filter((shift) => onLeave(leaves, shift.start));
 }
 
 export { DAY, MINUTE };

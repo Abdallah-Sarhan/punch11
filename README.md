@@ -181,7 +181,9 @@ npx expo start
 
 ### Week planner
 
-- Plan any day from the planner: pick a shift, set that day's start and end, or mark it off, sleeping day or leave.
+- Plan any day from the planner: pick a shift, add a second shift on the same day, set that day's start and end, or mark it off, sleeping day or leave.
+- Automatic rest-between-shifts (< 11h / overlap) and leave-conflict warnings right inside the planner.
+- Export the week or upcoming shifts as a calendar file (`.ics`) with punch reminder alarms (`VALARM`).
 - The Today screen shows a 14-day strip so the next working day is always one glance away.
 - Custom shifts you create are saved and can be reused on any other day.
 - The plan is the single source of truth for everything else in the app: punch alerts, the countdown and wake-up alarms all follow it.

@@ -339,7 +339,39 @@ const ar = {
   scanSignInError: "تحقق من البريد الإلكتروني وكلمة المرور.",
   scanOrScanPhoto: "أو صوّر الجدول مباشرة لاستخراج الشفتات",
   scanFilePdf: "ملف PDF",
+  scanReadOnDevice: "قراءة محلية من الصورة (بدون رفع)",
+  scanOnDeviceReading: "جارٍ قراءة النص داخل الهاتف…",
+  scanOnDeviceUnavailable: "القراءة المحلية بدون خادم غير متاحة على هذا الجهاز حاليًا. يمكنك استخدام الاستخراج عبر الخادم أو لصق صفوف الجدول.",
+  scanOnDeviceEmpty: "لم يتم العثور على جدول واضح داخل الصورة.",
+  scanOnDeviceHint: "لا تُرفع الصورة عند استخدام القراءة المحلية على الجهاز.",
 
+  // Second shift, rest checks & calendar export
+  secondShift: "شفت ثانٍ في نفس اليوم",
+  addSecondShift: "إضافة شفت ثانٍ لهذا اليوم",
+  clearSecondShift: "إزالة الشفت الثاني",
+  extraShiftTag: "شفت إضافي",
+  restWarningTitle: "تنبيه راحة بين الشفتات",
+  restWarningBody: (h: number) => (h < 0 ? "يوجد تداخل بين شفتين متتاليتين." : `فترة الراحة بين الشفتين ${h} س فقط (أقل من 11 ساعة).`),
+  leaveConflictTitle: "تعارض مع إجازة",
+  leaveConflictBody: (n: number) => `يوجد ${n} شفت يقع داخل فترة إجازة مسجّلة.`,
+  addToCalendar: "إضافة إلى التقويم",
+  calendarExported: "تم تجهيز ملف التقويم (.ics)",
+  calendarEmpty: "لا توجد شفتات لتصديرها في هذه الفترة.",
+  calendarFailed: "تعذّر تصدير ملف التقويم.",
+
+  // Optional Google sign-in & guest mode
+  accountSection: "الحساب",
+  guestModeTitle: "وضع الضيف",
+  guestModeBody: "يمكنك استخدام التطبيق بدون حساب، أو تسجيل الدخول بحساب Google (اختياري) لفصل بياناتك وتفعيل قراءة الصور بالخادم.",
+  continueWithGoogle: "المتابعة بحساب Google",
+  signedInAs: (email: string) => `مسجّل الدخول: ${email}`,
+  signOutBtn: "تسجيل الخروج",
+  googleSignInError: "تعذّر تسجيل الدخول بحساب Google. حاول مرة أخرى.",
+  googleSignInUnavailable: "تسجيل الدخول غير مفعّل في نسخة المعاينة الحالية؛ يمكنك المتابعة كضيف.",
+
+  // Backup copy/share
+  backupCopyBtn: "نسخ / مشاركة النص",
+  backupCopied: "تم نسخ النسخة الاحتياطية",
 
   // The alerts hub
   alertsSetup: "الورديات والبصمات",
@@ -672,7 +704,39 @@ const en: typeof ar = {
   scanSignInError: "Check your email and password.",
   scanOrScanPhoto: "Or take a photo of your schedule to extract shifts",
   scanFilePdf: "PDF file",
+  scanReadOnDevice: "Read on device (no upload)",
+  scanOnDeviceReading: "Reading text on your device…",
+  scanOnDeviceUnavailable: "On-device reading is not available in this build yet. You can extract through the server or paste roster rows.",
+  scanOnDeviceEmpty: "Could not find readable table rows inside the photo.",
+  scanOnDeviceHint: "Your photo is never uploaded when read locally on your device.",
 
+  // Second shift, rest checks & calendar export
+  secondShift: "Second shift on the same day",
+  addSecondShift: "Add second shift",
+  clearSecondShift: "Remove second shift",
+  extraShiftTag: "Extra shift",
+  restWarningTitle: "Short rest between shifts",
+  restWarningBody: (h) => (h < 0 ? "Two consecutive shifts overlap." : `Only ${h}h rest between consecutive shifts (under 11h).`),
+  leaveConflictTitle: "Leave conflict",
+  leaveConflictBody: (n) => `${n} shift(s) fall inside a recorded leave period.`,
+  addToCalendar: "Add to calendar",
+  calendarExported: "Calendar file (.ics) ready",
+  calendarEmpty: "No shifts to export in this period.",
+  calendarFailed: "Could not export calendar file.",
+
+  // Optional Google sign-in & guest mode
+  accountSection: "Account",
+  guestModeTitle: "Guest mode",
+  guestModeBody: "Use Shiftly with or without an account, or sign in with Google (optional) to keep accounts separate and enable server photo scanning.",
+  continueWithGoogle: "Continue with Google",
+  signedInAs: (email) => `Signed in as ${email}`,
+  signOutBtn: "Sign out",
+  googleSignInError: "Could not sign in with Google. Please try again.",
+  googleSignInUnavailable: "Sign-in is not configured in this preview build; you can continue as a guest.",
+
+  // Backup copy/share
+  backupCopyBtn: "Copy / share backup",
+  backupCopied: "Backup copied",
 
   alertsSetup: "Shift & attendance",
   shiftAttendanceSetup: "Your shift times",

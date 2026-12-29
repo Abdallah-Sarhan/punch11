@@ -25,6 +25,8 @@ import { templateLabel } from "@/lib/labels";
 import { numeric, readable } from "@/lib/layout";
 import { isBackendAvailable } from "@/lib/lovable-api";
 import { dayFromKey, isWorkingKind } from "@/lib/plan";
+import { recognizeTextOnDevice } from "@/lib/ocr";
+import { parseRoster, rosterDates } from "@/lib/roster";
 import {
   ALLOWED_UPLOAD_TYPES,
   MAX_UPLOAD_BYTES,
@@ -363,6 +365,57 @@ function ScanRosterBody({ signedIn, backendReady }: { signedIn: boolean; backend
     }
   };
 
+  const readOnDevice = async () => {
+    if (!picked || !picked.contentType.startsWith("image/") || busy) return;
+    tick();
+    setError(null);
+    setStage("analyzing");
+    const result = await recognizeTextOnDevice(picked.uri, { rtl: dir === "rtl" });
+    if (!result.ok) {
+      setStage("idle");
+      setError(
+        result.reason === "unavailable"
+          ? t.scanOnDeviceUnavailable
+          : result.reason === "empty"
+            ? t.scanOnDeviceEmpty
+            : t.scanErrorGeneric,
+      );
+      return;
+    }
+    const table = parseRoster(result.text);
+    if (!table) {
+      setStage("idle");
+      setError(t.scanOnDeviceEmpty);
+      return;
+    }
+    const dates = rosterDates(table, new Date());
+    const parsedEmployees: ExtractedEmployee[] = table.names.map((name, rowIdx) => ({
+      name,
+      identifier: null,
+      days: (table.cells[rowIdx] ?? [])
+        .map((code, colIdx) => ({
+          date: dates[colIdx] ?? "",
+          code: code.trim(),
+          confidence: null,
+        }))
+        .filter((d) => d.date && d.code),
+    })).filter((e) => e.days.length > 0);
+
+    if (parsedEmployees.length === 0) {
+      setStage("idle");
+      setError(t.scanOnDeviceEmpty);
+      return;
+    }
+
+    setKnownCodes([]);
+    setImageId(null);
+    setEmployees(parsedEmployees);
+    setSelectedIndex(matchEmployeeIndex(parsedEmployees, profile));
+    setStage("idle");
+    success();
+    setStep("select");
+  };
+
   const openReview = (index: number) => {
     const employee = employees[index];
     if (!employee) return;
@@ -506,6 +559,14 @@ function ScanRosterBody({ signedIn, backendReady }: { signedIn: boolean; backend
                   </View>
                 ) : (
                   <>
+                    {picked.contentType.startsWith("image/") ? (
+                      <>
+                        <Button variant="tinted" onPress={readOnDevice}>
+                          {t.scanReadOnDevice}
+                        </Button>
+                        <T className="text-center text-[13px] text-muted-foreground">{t.scanOnDeviceHint}</T>
+                      </>
+                    ) : null}
                     <GlassButton
                       label={stage === "error" ? t.scanRetry : t.scanExtract}
                       onPress={extract}

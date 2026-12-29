@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { ScrollView, View } from "react-native";
+import { Platform, ScrollView, Share, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { T } from "@/components/T";
+import { Button } from "@/components/ui/Button";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { Input } from "@/components/ui/Input";
 import { useToast } from "@/components/ui/Toast";
@@ -25,12 +26,30 @@ export default function BackupScreen() {
   const line = { borderTopWidth: hairline, borderColor: c.border };
 
   const text = backupText({ ...state });
+  const days = new Set([...Object.keys(state.plans), ...Object.keys(state.extraPlans)]).size;
   const counts = [
-    [t.backupDays, Object.keys(state.plans).length],
+    [t.backupDays, days],
     [t.backupShifts, state.templates.length],
     [t.backupReminders, state.reminders.length],
     [t.backupLeaves, state.leaves.length],
   ] as const;
+
+  const copyOrShare = async () => {
+    try {
+      if (Platform.OS === "web") {
+        const nav = (globalThis as { navigator?: { clipboard?: { writeText(v: string): Promise<void> } } }).navigator;
+        if (nav?.clipboard) {
+          await nav.clipboard.writeText(text);
+          success();
+          toast.show({ message: t.backupCopied });
+          return;
+        }
+      }
+      await Share.share({ title: "Shiftly backup", message: text });
+    } catch {
+      // ignore dismissed share sheet
+    }
+  };
 
   const restore = () => {
     const result = readBackup(pasted);
@@ -92,6 +111,11 @@ export default function BackupScreen() {
               value={text}
               style={{ direction: "ltr", textAlign: "left" }}
             />
+            <View className="mt-3">
+              <Button variant="tinted" onPress={copyOrShare}>
+                {t.backupCopyBtn}
+              </Button>
+            </View>
           </View>
         </View>
 

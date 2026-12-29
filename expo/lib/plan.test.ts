@@ -3,17 +3,20 @@ import { describe, expect, test } from "bun:test";
 import {
   COUNTDOWN_MINUTES,
   DEFAULT_WAKE,
+  allShiftsInRange,
   builtinTemplates,
   countdownNow,
   dateKey,
   defaultPunches,
   leaveBalance,
+  leaveConflicts,
   leaveDays,
   noPunches,
   onLeave,
   plannedShift,
   punchTimes,
   reminderNext,
+  restGapWarnings,
   shiftsInRange,
   wakeUpFor,
   type DayPlans,
@@ -194,5 +197,46 @@ describe("leave", () => {
       returnReminder: false,
     });
     expect(leaveBalance([leave("approved", 3), leave("planned", 5)], 30)).toBe(27);
+  });
+});
+
+describe("second shifts, rest checks and leave conflicts", () => {
+  test("includes second shift on the same day sorted by start time", () => {
+    const plans: DayPlans = { [dateKey(day(10))]: { templateId: "morning" } };
+    const extras: DayPlans = { [dateKey(day(10))]: { templateId: "evening" } };
+    const shifts = allShiftsInRange(plans, extras, templates, day(10), 1);
+    expect(shifts).toHaveLength(2);
+    expect(shifts[0].extra).toBeUndefined();
+    expect(shifts[1].extra).toBe(true);
+    expect(shifts[1].start).toBeGreaterThan(shifts[0].start);
+  });
+
+  test("warns when rest between shifts is under 11 hours or overlapping", () => {
+    const night = plannedShift({ templateId: "night" }, templates, day(10))!;
+    const nextMorning = plannedShift({ templateId: "morning" }, templates, day(11))!;
+    const warnings = restGapWarnings([night, nextMorning]);
+    expect(warnings).toHaveLength(1);
+    expect(warnings[0].hours).toBe(0);
+
+    const sameDayMorning = plannedShift({ templateId: "morning" }, templates, day(10))!;
+    const overlap = plannedShift({ templateId: "custom", start: 12 * 60, end: 18 * 60 }, templates, day(10), true)!;
+    expect(restGapWarnings([sameDayMorning, overlap])[0].hours).toBeLessThan(0);
+  });
+
+  test("flags working shifts that overlap recorded leave", () => {
+    const shift = plannedShift({ templateId: "morning" }, templates, day(11))!;
+    const leaves: Leave[] = [
+      {
+        id: "l1",
+        type: "annual",
+        days: 2,
+        start: dateKey(day(10)),
+        end: dateKey(day(11)),
+        status: "approved",
+        beforeReminder: false,
+        returnReminder: false,
+      },
+    ];
+    expect(leaveConflicts([shift], leaves)).toHaveLength(1);
   });
 });

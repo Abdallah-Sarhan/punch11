@@ -38,6 +38,21 @@ describe("readBackup", () => {
     expect(result.counts).toEqual({ days: 2, shifts: 1, reminders: 1, leaves: 0 });
   });
 
+  test("preserves extraPlans (second shifts) and counts unique days", () => {
+    const withExtra = {
+      ...saved,
+      extraPlans: {
+        "2026-12-28": { templateId: "evening" },
+        "2026-12-30": { templateId: "onCall" },
+      },
+    };
+    const result = readBackup(backupText(withExtra));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.data.extraPlans).toEqual(withExtra.extraPlans);
+    expect(result.counts.days).toBe(3);
+  });
+
   test("asks for text when it is empty", () => {
     expect(readBackup("   ")).toEqual({ ok: false, reason: "empty" });
   });
